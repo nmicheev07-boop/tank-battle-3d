@@ -63,12 +63,20 @@ button{cursor:pointer}
 .class-card:hover{border-color:var(--line-strong);background:#121a12}
 .class-card input{position:absolute;opacity:0;pointer-events:none}
 .class-card:has(input:focus-visible){outline:2px solid var(--amber);outline-offset:2px}
-.class-card .cc-code{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:#d9cfb0;display:block}
-.class-card .cc-name{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.25}
+.class-card .cc-code{font-family:var(--display);font-weight:900;font-size:16.5px;line-height:1.05;color:#d9cfb0;display:block;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.class-card .cc-name{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.25}
+.class-card .cc-brand{display:block;font-family:var(--mono);font-size:9px;color:#8f9b88;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 .class-card .cc-glyph{position:absolute;right:7px;top:8px;font-family:var(--mono);font-size:9px;color:#68755f;letter-spacing:.05em}
 .class-card.active{border-color:var(--amber);background:linear-gradient(150deg,rgba(242,181,68,.16),rgba(15,21,15,.9))}
 .class-card.active .cc-code{color:var(--amber)}
 .class-card.active::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber)}
+.nation-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:7px}
+.nation-tab{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(9,13,9,.72);border:1px solid var(--line);color:#b9b59f;font-family:var(--display);font-weight:800;font-size:13.5px;letter-spacing:.04em;padding:5px 4px 5px;cursor:pointer;text-transform:uppercase;line-height:1.1;transition:border-color .15s,color .15s,background .15s;position:relative;overflow:hidden}
+.nation-tab small{font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.1em;color:#7f8b77}
+.nation-tab:hover{border-color:var(--line-strong);color:var(--sand)}
+.nation-tab.active{border-color:var(--amber);color:var(--amber);background:rgba(242,181,68,.12)}
+.nation-tab.active small{color:#c9a45c}
+.nation-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amber)}
 .class-brief{margin-top:9px;padding:10px 11px;background:rgba(4,7,4,.55);border-left:2px solid var(--line-strong);font-size:12.5px;line-height:1.5;color:#c9c5ad;min-height:62px}
 .class-brief b{color:var(--sand)}
 .class-brief .brief-role{color:var(--amber);display:block;font-weight:600;margin-bottom:2px}
@@ -169,7 +177,7 @@ button{cursor:pointer}
 .nameplate.team-1 .np-hp i{background:var(--red)}
 .nameplate.ally .np-name{opacity:.92}
 .popup{position:absolute;left:0;top:0;font-family:var(--display);font-weight:900;font-size:27px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.7);white-space:nowrap;will-change:transform,opacity;line-height:1}
-.popup.pen{color:#ffd166}.popup.crit{color:#ff8b4a;font-size:32px}.popup.nopen{color:#c8d0cc;font-size:22px}.popup.ricochet{color:var(--cyan);font-size:23px}.popup.kill{color:#ff765f;font-size:31px}
+.popup.pen{color:#ffd166}.popup.crit{color:#ff8b4a;font-size:32px}.popup.he{color:#ff9a5c;font-size:25px}.popup.nopen{color:#c8d0cc;font-size:22px}.popup.ricochet{color:var(--cyan);font-size:23px}.popup.kill{color:#ff765f;font-size:31px}
 .popup small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;font-weight:600;text-align:center;margin-top:2px;opacity:.85}
 #reloadPanel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(330px,42vw);text-align:center}
 .reload-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#d6d0b8;margin-bottom:5px;text-shadow:0 1px 3px #000}
@@ -178,6 +186,16 @@ button{cursor:pointer}
 #reloadFill{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#cf8a2c,var(--amber));transition:width .08s linear}
 #reloadPanel.ready #reloadFill{background:var(--green)}
 #reloadPanel.ready .reload-label b{color:var(--green)}
+#shellBar{display:flex;gap:4px;justify-content:center;margin-bottom:7px;pointer-events:auto}
+.shell-chip{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(8,12,8,.8);border:1px solid var(--line);color:#b9b59f;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 2px 4px;cursor:pointer;text-transform:uppercase;line-height:1.1;transition:border-color .15s,color .15s,background .15s}
+.shell-chip b{font-size:8.5px;color:#8f9b88;font-weight:700}
+.shell-chip:hover{border-color:var(--line-strong);color:var(--sand)}
+.shell-chip.active{border-color:var(--amber);color:#0c100c;background:linear-gradient(180deg,#f2c26a,#d99a34);font-weight:700}
+.shell-chip.active b{color:#3a2a0c}
+.shell-chip[data-shell="APCR"].active{border-color:#a9d6ff;background:linear-gradient(180deg,#cfe6ff,#8fb6de)}
+.shell-chip[data-shell="HEAT"].active{border-color:#ffb366;background:linear-gradient(180deg,#ffc27a,#e08a3a)}
+.shell-chip[data-shell="HE"].active{border-color:#ff8f55;background:linear-gradient(180deg,#ffa468,#e0602a);color:#190c05}
+#shellInfo{margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#9aa391;text-transform:uppercase;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #minimapWrap{position:absolute;left:16px;bottom:16px;width:226px;background:rgba(8,12,8,.86);border:1px solid var(--line-strong);padding:7px;backdrop-filter:blur(5px);box-shadow:0 10px 26px rgba(0,0,0,.45);pointer-events:auto}
 .mm-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
 .mm-head b{color:var(--amber);font-weight:600}
@@ -254,11 +272,13 @@ table.results tr.self td:nth-child(1){box-shadow:inset 3px 0 0 var(--amber)}
 }
 @media (max-width:680px){
   .brand-top{font-size:10px;margin-bottom:8px}.brand h1{font-size:clamp(38px,15vw,64px)}
+  .nation-tab{font-size:12px;padding:4px 2px}.nation-tab small{display:none}
+  .class-card{padding:8px 6px 8px}.class-card .cc-code{font-size:14px}.class-card .cc-name{font-size:10px}.class-card .cc-brand{font-size:8px}
   .fact{font-size:9.5px;padding:5px 7px}
   #topBar{top:8px;gap:3px;width:calc(100% - 12px);justify-content:center}
   .team-score{min-width:0;padding:4px 7px;gap:5px}.team-score .tn{display:none}.team-score .ts{font-size:25px;min-width:24px}
   .match-clock{min-width:100px;padding:4px 8px 3px}#timer{font-size:23px}.match-meta{font-size:8px;gap:6px}
-  #netBadge{top:auto;bottom:182px;right:8px;font-size:9.5px;padding:5px 7px}
+  #netBadge{top:auto;bottom:270px;right:8px;font-size:9.5px;padding:5px 7px}
   #minimapWrap{left:8px;bottom:8px;width:164px;padding:5px}#minimap{width:152px;height:152px}.mm-legend{display:none}.mm-head{font-size:8px}
   #tankPanel{right:8px;bottom:8px;width:186px;padding:6px}#tankStatusCanvas{width:172px;height:66px}.tp-hp-row{margin-bottom:5px}#hpText{font-size:11px;min-width:64px}#copyHudBtn{font-size:10.5px;padding:6px}
   #reloadPanel{bottom:184px;width:min(300px,74vw)}
@@ -312,21 +332,13 @@ table.results tr.self td:nth-child(1){box-shadow:inset 3px 0 0 var(--amber)}
         </div>
 
         <div class="field">
-          <div class="field-label"><span>02 / Машина</span><span>Выберите класс</span></div>
-          <div class="class-grid" id="classGrid" role="radiogroup" aria-label="Класс танка">
-            <label class="class-card" data-cls="LT">
-              <input type="radio" name="tankClass" value="LT" aria-label="Лёгкий танк (ЛТ)">
-              <span class="cc-glyph">01</span><span class="cc-code">ЛТ</span><span class="cc-name">Лёгкий танк</span>
-            </label>
-            <label class="class-card active" data-cls="ST">
-              <input type="radio" name="tankClass" value="ST" checked aria-label="Средний танк (СТ)">
-              <span class="cc-glyph">02</span><span class="cc-code">СТ</span><span class="cc-name">Средний танк</span>
-            </label>
-            <label class="class-card" data-cls="TT">
-              <input type="radio" name="tankClass" value="TT" aria-label="Тяжёлый танк (ТТ)">
-              <span class="cc-glyph">03</span><span class="cc-code">ТТ</span><span class="cc-name">Тяжёлый танк</span>
-            </label>
+          <div class="field-label"><span>02 / Машина</span><span>Нация и класс</span></div>
+          <div class="nation-tabs" id="nationTabs" role="tablist" aria-label="Нация">
+            <button type="button" class="nation-tab" data-nation="USSR" role="tab" aria-selected="false">СССР<small>Советские танки</small></button>
+            <button type="button" class="nation-tab" data-nation="GER" role="tab" aria-selected="false">Германия<small>Вермахт</small></button>
+            <button type="button" class="nation-tab" data-nation="USA" role="tab" aria-selected="false">США<small>Союзники</small></button>
           </div>
+          <div class="class-grid" id="classGrid" role="radiogroup" aria-label="Класс танка"></div>
           <div class="class-brief" id="classBrief"></div>
         </div>
 
@@ -396,14 +408,21 @@ table.results tr.self td:nth-child(1){box-shadow:inset 3px 0 0 var(--amber)}
     <div class="team-score red"><span class="ts" id="scoreRed">0</span><span class="tn">Красные</span></div>
   </div>
   <div id="netBadge"><span class="net-dot" id="netDot"></span><span id="pingText">Офлайн-бой</span></div>
-  <div id="modeHint">Третий вид · <b>Shift / ПКМ</b> — снайперский прицел</div>
+  <div id="modeHint">Третий вид · <b>Shift / ПКМ</b> — прицел · <b>Q/E</b> — снаряд</div>
   <div id="scopeRange" class="hidden">0 м</div>
   <canvas id="reticleCanvas"></canvas>
   <div id="nameplates"></div>
   <div id="popups"></div>
   <div id="reloadPanel" class="ready">
+    <div id="shellBar" role="group" aria-label="Тип снаряда">
+      <button type="button" class="shell-chip active" data-shell="AP" title="ББ — бронебойный"><b>1</b><span>ББ</span></button>
+      <button type="button" class="shell-chip" data-shell="APCR" title="БПС — подкалиберный"><b>2</b><span>БПС</span></button>
+      <button type="button" class="shell-chip" data-shell="HEAT" title="КС — кумулятивный"><b>3</b><span>КС</span></button>
+      <button type="button" class="shell-chip" data-shell="HE" title="ОФ — фугасный"><b>4</b><span>ОФ</span></button>
+    </div>
     <div class="reload-label"><span>Орудие</span><b id="reloadText">ГОТОВО</b></div>
     <div class="reload-track"><div id="reloadFill"></div></div>
+    <div id="shellInfo">ББ · бронебойный</div>
   </div>
   <div id="deathBanner" class="hidden"><div class="db-title">ТАНК УНИЧТОЖЕН</div><div class="db-sub" id="deathSub">Возрождение через 5.0 с</div></div>
   <div id="minimapWrap">
@@ -425,6 +444,7 @@ table.results tr.self td:nth-child(1){box-shadow:inset 3px 0 0 var(--amber)}
         <span><b>W S</b>вперёд / назад</span><span><b>A D</b>поворот корпуса</span>
         <span><b>Мышь</b>башня и прицел</span><span><b>ЛКМ</b>выстрел</span>
         <span><b>Shift / ПКМ</b>снайперский вид</span><span><b>Esc</b>освободить курсор</span>
+        <span><b>Q / E</b>сменить снаряд</span><span><b>1–4</b>ББ / БПС / КС / ОФ</span>
         <span><b>C</b>копировать ссылку</span><span><b>Бой</b>не останавливается</span>
       </div>
       <div class="pause-actions">
@@ -481,44 +501,176 @@ function mulberry32(seed) { let a = seed >>> 0; return function () { a |= 0; a =
 // ---------------------------------------------------------------------
 //  CLASSES
 // ---------------------------------------------------------------------
+// Nations × weight classes: every branch has a light, a medium and a heavy machine with its own stats and model style.
 const CLASS_IDS = ['LT', 'ST', 'TT'];
-const CLASSES = {
-  LT: {
-    id: 'LT', label: 'ЛТ', name: 'Лёгкий танк', role: 'Разведка · быстрый фланг',
-    desc: 'Высокая скорость и обзор, скорострельное орудие. Броня тонкая — не подставляйте борта.',
-    hp: 720, armor: { front: 45, side: 24, rear: 16 },
-    speed: 18, reverse: 11, accel: 12, turn: 1.95,
-    turretSpeed: 3.2, elevSpeed: 1.5, reload: 1.05,
-    damage: 42, pen: 105, shellSpeed: 320, range: 320,
-    spreadMin: 0.0042, spreadMove: 0.013, spreadRot: 0.028, converge: 0.085, expand: 0.25,
-    spot: 145, turretScale: 0.86, barrelLen: 3.55
-  },
-  ST: {
-    id: 'ST', label: 'СТ', name: 'Средний танк', role: 'Универсал · игра от башни',
-    desc: 'Баланс огневой мощи, подвижности и брони. Уверенно пробивает борта и корму, держит удар в лоб.',
-    hp: 1180, armor: { front: 115, side: 58, rear: 38 },
-    speed: 12.5, reverse: 7.5, accel: 7.5, turn: 1.3,
-    turretSpeed: 2.35, elevSpeed: 1.1, reload: 1.8,
-    damage: 75, pen: 160, shellSpeed: 285, range: 310,
-    spreadMin: 0.0035, spreadMove: 0.009, spreadRot: 0.017, converge: 0.06, expand: 0.18,
-    spot: 115, turretScale: 0.97, barrelLen: 4.05
-  },
-  TT: {
-    id: 'TT', label: 'ТТ', name: 'Тяжёлый танк', role: 'Таран брони · штурмовая поддержка',
-    desc: 'Мощная броня и орудие, долгая перезарядка. Разворачивайте корпус ромбом и продавливайте направление.',
-    hp: 1900, armor: { front: 230, side: 105, rear: 65 },
-    speed: 8, reverse: 4.8, accel: 4.6, turn: 0.88,
-    turretSpeed: 1.55, elevSpeed: 0.85, reload: 3.3,
-    damage: 155, pen: 250, shellSpeed: 250, range: 300,
-    spreadMin: 0.0028, spreadMove: 0.006, spreadRot: 0.011, converge: 0.045, expand: 0.13,
-    spot: 90, turretScale: 1.1, barrelLen: 4.6
-  }
+const CLASS_META = {
+  LT: { label: 'ЛТ', name: 'Лёгкий танк', glyph: '01' },
+  ST: { label: 'СТ', name: 'Средний танк', glyph: '02' },
+  TT: { label: 'ТТ', name: 'Тяжёлый танк', glyph: '03' }
 };
-for (const id of CLASS_IDS) {
+const NATIONS = [
+  { id: 'USSR', label: 'СССР', css: 'soviet' },
+  { id: 'GER', label: 'Германия', css: 'german' },
+  { id: 'USA', label: 'США', css: 'usa' }
+];
+const CAMO_PALETTES = {
+  USSR: { base: '#58653d', blobs: ['#38472a', '#6f6a40', '#7d7550', '#2b3722'], specks: ['#a39a6a', '#232d1c'] },
+  GER: { base: '#4d5350', blobs: ['#2e3533', '#666150', '#7b6e55', '#232927'], specks: ['#b0a991', '#1b201e'] },
+  USA: { base: '#5a5e3e', blobs: ['#3c4328', '#79764e', '#8a7c56', '#2e341f'], specks: ['#b5ad84', '#202516'] }
+};
+function veh(id, nation, classId, data) {
+  const meta = CLASS_META[classId], nat = NATIONS.find(n => n.id === nation);
+  return Object.assign({ id, nation, nationLabel: nat.label, classId, label: meta.label, glyph: meta.glyph, fullName: meta.name + ' ' + data.name }, data);
+}
+const VEHICLES = {
+  // ================= СССР =================
+  USSR_LT: veh('USSR_LT', 'USSR', 'LT', {
+    name: 'БТ-5', role: 'СССР · Лёгкий танк · Скоростной разведчик',
+    desc: 'Колёсно-гусеничный БТ: лучшая динамика на карте и 45-мм пушка, но броня почти символическая. Обходите фланги и добивайте раненых.',
+    hp: 640, armor: { front: 36, side: 18, rear: 14 },
+    speed: 23.5, reverse: 14, accel: 13.5, turn: 2.1,
+    turretSpeed: 3.1, elevSpeed: 1.5, reload: 1.15,
+    damage: 42, pen: 94, shellSpeed: 330, range: 320, caliber: '45-мм',
+    spreadMin: 0.0042, spreadMove: 0.013, spreadRot: 0.028, converge: 0.085, expand: 0.25,
+    spot: 158, turretScale: 0.82, barrelLen: 3.1, barrelR: 0.09, brake: false,
+    style: { turret: 'round', turretW: 0.84, turretL: 1.06, turretH: 0.52, turretZ: -0.08, cupola: 0.22, mantletW: 0.64, wheels: 4, wheelR: 0.56, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: false, sides: 10 }
+  }),
+  USSR_ST: veh('USSR_ST', 'USSR', 'ST', {
+    name: 'Т-34-85', role: 'СССР · Средний танк · Эталон баланса',
+    desc: 'Легендарная «тридцатьчетвёрка»: наклонная броня, манёвренность и мощное 85-мм орудие. Универсал, уверенно чувствующий себя в ближнем бою.',
+    hp: 1150, armor: { front: 100, side: 45, rear: 40 },
+    speed: 15.5, reverse: 8.5, accel: 8.8, turn: 1.55,
+    turretSpeed: 2.3, elevSpeed: 1.1, reload: 1.75,
+    damage: 80, pen: 165, shellSpeed: 300, range: 320, caliber: '85-мм',
+    spreadMin: 0.0035, spreadMove: 0.009, spreadRot: 0.017, converge: 0.06, expand: 0.18,
+    spot: 120, turretScale: 0.96, barrelLen: 4.15, barrelR: 0.12, brake: false,
+    style: { turret: 'round', turretW: 0.98, turretL: 1.12, turretH: 0.66, turretZ: -0.12, cupola: 0.34, mantletW: 0.82, wheels: 5, wheelR: 0.5, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: false, sides: 8 }
+  }),
+  USSR_TT: veh('USSR_TT', 'USSR', 'TT', {
+    name: 'ИС-2', role: 'СССР · Тяжёлый танк · Штурмовая гаубица',
+    desc: '122-мм гаубица-пушка и литая башня: один точный залп решает исход дуэли, но перезарядка долгая. Держитесь за укрытиями и не подставляйте борта.',
+    hp: 1700, armor: { front: 200, side: 100, rear: 70 },
+    speed: 9.5, reverse: 5.5, accel: 5.3, turn: 0.95,
+    turretSpeed: 1.6, elevSpeed: 0.85, reload: 4.6,
+    damage: 175, pen: 235, shellSpeed: 265, range: 310, caliber: '122-мм',
+    spreadMin: 0.003, spreadMove: 0.0065, spreadRot: 0.012, converge: 0.05, expand: 0.14,
+    spot: 95, turretScale: 1.14, barrelLen: 4.75, barrelR: 0.17, brake: true,
+    style: { turret: 'round', turretW: 1.1, turretL: 1.2, turretH: 0.8, turretZ: -0.14, cupola: 0.36, mantletW: 1.0, wheels: 6, wheelR: 0.5, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: false, sides: 12 }
+  }),
+  // ================= Германия =================
+  GER_LT: veh('GER_LT', 'GER', 'LT', {
+    name: 'Pz. II', role: 'Германия · Лёгкий танк · Разведчик-автоматчик',
+    desc: 'Pz.Kpfw. II с 20-мм автоматической пушкой: самый высокий темп огня и хороший обзор, но слабое пробитие против брони.',
+    hp: 620, armor: { front: 32, side: 18, rear: 14 },
+    speed: 19, reverse: 11, accel: 12, turn: 2.0,
+    turretSpeed: 3.4, elevSpeed: 1.55, reload: 1.05,
+    damage: 34, pen: 86, shellSpeed: 320, range: 310, caliber: '20-мм',
+    spreadMin: 0.004, spreadMove: 0.012, spreadRot: 0.026, converge: 0.08, expand: 0.24,
+    spot: 150, turretScale: 0.8, barrelLen: 2.7, barrelR: 0.075, brake: false,
+    style: { turret: 'box', turretW: 0.86, turretL: 0.98, turretH: 0.56, turretZ: -0.08, cupola: 0.24, mantletW: 0.52, wheels: 5, wheelR: 0.4, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: false, sides: 10 }
+  }),
+  GER_ST: veh('GER_ST', 'GER', 'ST', {
+    name: 'Пантера', role: 'Германия · Средний танк · Снайпер',
+    desc: 'Pz.Kpfw. V «Пантера»: наклонная броня, превосходное длинное 75-мм орудие и бортовые экраны. Точна на дистанции, но медленно разворачивает башню.',
+    hp: 1250, armor: { front: 125, side: 55, rear: 42 },
+    speed: 14, reverse: 8, accel: 7.8, turn: 1.4,
+    turretSpeed: 2.0, elevSpeed: 1.05, reload: 2.0,
+    damage: 90, pen: 195, shellSpeed: 340, range: 340, caliber: '75-мм',
+    spreadMin: 0.0028, spreadMove: 0.008, spreadRot: 0.015, converge: 0.055, expand: 0.16,
+    spot: 112, turretScale: 1.0, barrelLen: 4.7, barrelR: 0.12, brake: true,
+    style: { turret: 'box', turretW: 0.94, turretL: 1.25, turretH: 0.62, turretZ: -0.14, cupola: 0.32, mantletW: 0.8, wheels: 8, wheelR: 0.42, wheelY: 0.6, schurzen: true, spareTracks: false, bustle: true, sides: 10 }
+  }),
+  GER_TT: veh('GER_TT', 'GER', 'TT', {
+    name: 'Тигр', role: 'Германия · Тяжёлый танк · Дуэлянт',
+    desc: 'Pz.Kpfw. VI «Тигр»: 88-мм зенитка в танковой башне, толстая броня и запасные траки на лбу. Медленный разворот — берегите фланги.',
+    hp: 1850, armor: { front: 215, side: 105, rear: 70 },
+    speed: 8.6, reverse: 5, accel: 5.0, turn: 0.9,
+    turretSpeed: 1.5, elevSpeed: 0.85, reload: 3.4,
+    damage: 165, pen: 245, shellSpeed: 290, range: 320, caliber: '88-мм',
+    spreadMin: 0.0028, spreadMove: 0.006, spreadRot: 0.011, converge: 0.045, expand: 0.13,
+    spot: 98, turretScale: 1.12, barrelLen: 5.0, barrelR: 0.15, brake: true,
+    style: { turret: 'box', turretW: 1.05, turretL: 1.2, turretH: 0.74, turretZ: -0.16, cupola: 0.34, mantletW: 0.98, wheels: 8, wheelR: 0.44, wheelY: 0.6, schurzen: false, spareTracks: true, bustle: true, sides: 8 }
+  }),
+  // ================= США =================
+  USA_LT: veh('USA_LT', 'USA', 'LT', {
+    name: 'Стюарт', role: 'США · Лёгкий танк · Быстрый разведчик',
+    desc: 'M3 «Стюарт»: юркий, с хорошим обзором и надёжной 37-мм пушкой. Отлично работает из засад и на коротких дистанциях.',
+    hp: 680, armor: { front: 38, side: 22, rear: 16 },
+    speed: 20, reverse: 12, accel: 12.5, turn: 2.0,
+    turretSpeed: 3.1, elevSpeed: 1.5, reload: 1.08,
+    damage: 38, pen: 96, shellSpeed: 325, range: 320, caliber: '37-мм',
+    spreadMin: 0.004, spreadMove: 0.012, spreadRot: 0.026, converge: 0.08, expand: 0.24,
+    spot: 150, turretScale: 0.84, barrelLen: 3.0, barrelR: 0.085, brake: false,
+    style: { turret: 'round', turretW: 0.86, turretL: 1.02, turretH: 0.58, turretZ: -0.08, cupola: 0.26, mantletW: 0.6, wheels: 4, wheelR: 0.48, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: false, sides: 12 }
+  }),
+  USA_ST: veh('USA_ST', 'USA', 'ST', {
+    name: 'Шерман', role: 'США · Средний танк · Универсал',
+    desc: 'M4 «Шерман»: высокая башня с быстрой наводкой, ровные характеристики и крепкая лобовая броня. Надёжная рабочая лошадка любого боя.',
+    hp: 1200, armor: { front: 100, side: 50, rear: 38 },
+    speed: 13.8, reverse: 8, accel: 8.0, turn: 1.45,
+    turretSpeed: 2.4, elevSpeed: 1.1, reload: 1.85,
+    damage: 78, pen: 160, shellSpeed: 300, range: 315, caliber: '75-мм',
+    spreadMin: 0.0033, spreadMove: 0.0085, spreadRot: 0.016, converge: 0.058, expand: 0.17,
+    spot: 118, turretScale: 0.99, barrelLen: 4.0, barrelR: 0.12, brake: true,
+    style: { turret: 'round', turretW: 1.0, turretL: 1.15, turretH: 0.66, turretZ: -0.12, cupola: 0.34, mantletW: 0.82, wheels: 6, wheelR: 0.4, wheelY: 0.6, schurzen: false, spareTracks: false, bustle: true, sides: 12 }
+  }),
+  USA_TT: veh('USA_TT', 'USA', 'TT', {
+    name: 'Першинг', role: 'США · Тяжёлый танк · Истребитель брони',
+    desc: 'M26 «Першинг»: точное 90-мм орудие и мощная маска, сочетающие урон тяжёлого танка с подвижностью среднего. Универсальный штурмовик.',
+    hp: 1700, armor: { front: 190, side: 95, rear: 65 },
+    speed: 10, reverse: 6, accel: 5.6, turn: 1.0,
+    turretSpeed: 1.75, elevSpeed: 0.9, reload: 3.6,
+    damage: 160, pen: 230, shellSpeed: 300, range: 320, caliber: '90-мм',
+    spreadMin: 0.0029, spreadMove: 0.0062, spreadRot: 0.0115, converge: 0.046, expand: 0.13,
+    spot: 100, turretScale: 1.06, barrelLen: 4.7, barrelR: 0.15, brake: true,
+    style: { turret: 'round', turretW: 1.02, turretL: 1.18, turretH: 0.72, turretZ: -0.14, cupola: 0.34, mantletW: 0.88, wheels: 6, wheelR: 0.48, wheelY: 0.6, schurzen: false, spareTracks: true, bustle: true, sides: 12 }
+  })
+};
+// Gameplay code addresses machines through CLASSES[vehicleId]
+const CLASSES = VEHICLES;
+const VEHICLE_IDS = Object.keys(VEHICLES);
+for (const id of VEHICLE_IDS) {
   const c = CLASSES[id];
-  c.muzzleLen = (1.42 + c.barrelLen + 0.28) * c.turretScale;
+  c.muzzleLen = (1.42 + c.barrelLen + (c.brake ? 0.28 : 0.02)) * c.turretScale;
   c.muzzleHeight = 1.58 + 0.4 * c.turretScale;
 }
+function vehiclesOfNation(nation) { return VEHICLE_IDS.filter(id => CLASSES[id].nation === nation).sort((a, b) => CLASS_IDS.indexOf(CLASSES[a].classId) - CLASS_IDS.indexOf(CLASSES[b].classId)); }
+function vehicleByClass(nation, classId) { return vehiclesOfNation(nation).find(id => CLASSES[id].classId === classId) || VEHICLE_IDS[0]; }
+const DEFAULT_CLASS = 'USSR_ST';
+
+// Ammunition. Multipliers apply to the gun's base damage/penetration/speed/reload from CLASSES.
+// AP — solid armour-piercing shot; APCR — fast sub-calibre with high pen, low damage;
+// HEAT — shaped charge: no ricochet, ignores impact angle, small blast; HE — high-explosive:
+// strong against thin armour, battering blast radius and guaranteed splinter damage on non-penetration.
+const SHELL_IDS = ['AP', 'APCR', 'HEAT', 'HE'];
+const SHELLS = {
+  AP: {
+    id: 'AP', key: '1', label: 'ББ', name: 'Бронебойный', desc: 'Штатный бронебойный снаряд: баланс урона и пробития.',
+    penMul: 1.0, dmgMul: 1.0, speedMul: 1.0, reloadMul: 1.0, spreadMul: 1.0,
+    splash: 0, splashMul: 0, nonPenMul: 0, noRico: false, maxRico: 70, flatPen: false,
+    trace: 0xffe19a, glow: 0xffd48a
+  },
+  APCR: {
+    id: 'APCR', key: '2', label: 'БПС', name: 'Подкалиберный', desc: 'Высокая скорость и пробитие, но заметно меньший урон и быстрее зарядка.',
+    penMul: 1.4, dmgMul: 0.78, speedMul: 1.22, reloadMul: 0.86, spreadMul: 1.05,
+    splash: 0, splashMul: 0, nonPenMul: 0, noRico: false, maxRico: 74, flatPen: false,
+    trace: 0xbfe4ff, glow: 0x9fd4ff
+  },
+  HEAT: {
+    id: 'HEAT', key: '3', label: 'КС', name: 'Кумулятивный', desc: 'Не рикошетирует и почти не теряет пробитие от угла; небольшой взрыв по площади.',
+    penMul: 1.25, dmgMul: 1.05, speedMul: 0.8, reloadMul: 1.25, spreadMul: 1.08,
+    splash: 2.6, splashMul: 0.28, nonPenMul: 0, noRico: true, maxRico: 999, flatPen: true,
+    trace: 0xffa64d, glow: 0xff8a2e
+  },
+  HE: {
+    id: 'HE', key: '4', label: 'ОФ', name: 'Фугасный', desc: 'Взрыв по площади: даже без пробития наносит урон осколками соседним танкам.',
+    penMul: 0.8, dmgMul: 1.15, speedMul: 0.82, reloadMul: 1.08, spreadMul: 1.2,
+    splash: 5.5, splashMul: 0.42, nonPenMul: 0.4, noRico: true, maxRico: 999, flatPen: false,
+    trace: 0xff9450, glow: 0xff7a30
+  }
+};
+function getShell(id) { return SHELLS[id] || SHELLS.AP; }
+
 const TEAM_NAMES = ['Зелёные', 'Красные'];
 const TEAM_CSS = ['#84d66c', '#f06a56'];
 const TEAM_HEX = [0x84d66c, 0xf06a56];
@@ -526,7 +678,11 @@ const BULLET_GRAVITY = 9.81;
 const ROUND_TIME = 300;
 const RESPAWN_TIME = 5;
 const MAX_TEAM = 4;
-const TANK_RADIUS = 2.7;
+const TANK_RADIUS = 2.55;
+// Tank meshes are squashed along local X: 3.9 m wide hull looked like a pancake next to its 5.7 m length.
+const TANK_WIDTH_SCALE = 0.78;
+const TANK_HALF_W = 1.66;   // ballistic ellipse half-width (matches the narrowed silhouette)
+const TANK_HALF_L = 3.02;   // ballistic ellipse half-length (hull + a small margin)
 const PEER_PREFIX = 'bfx7-room-';
 // Signaling brokers tried in order. 0.peerjs.com may be unreachable from some networks (Cloudflare edge blocks),
 // so two public PeerServer instances are used as transparent fallbacks. Data still goes peer-to-peer via WebRTC.
@@ -542,7 +698,7 @@ let pendingJoinSig = null, pendingJoinCode = '';
 // ---------------------------------------------------------------------
 const ui = {
   game: $('game'), fx: $('fxOverlay'), menu: $('menuOverlay'), menuMain: $('menuMain'), lobbyBox: $('lobbyBox'),
-  callsign: $('callsignInput'), nameCounter: $('nameCounter'), classGrid: $('classGrid'), classBrief: $('classBrief'),
+  callsign: $('callsignInput'), nameCounter: $('nameCounter'), nationTabs: $('nationTabs'), classGrid: $('classGrid'), classBrief: $('classBrief'),
   createBtn: $('createRoomBtn'), offlineBtn: $('offlineBtn'), roomInput: $('roomCodeInput'), joinBtn: $('joinRoomBtn'),
   inviteNote: $('inviteNote'), inviteCode: $('inviteCode'), menuStatus: $('menuStatus'),
   turnUrl: $('turnUrl'), turnUser: $('turnUser'), turnCred: $('turnCred'),
@@ -551,7 +707,7 @@ const ui = {
   hud: $('hud'), scoreGreen: $('scoreGreen'), scoreRed: $('scoreRed'), timer: $('timer'), roomBadge: $('roomBadge'), aliveBadge: $('aliveBadge'),
   netDot: $('netDot'), pingText: $('pingText'), modeHint: $('modeHint'), scopeRange: $('scopeRange'),
   reticle: $('reticleCanvas'), nameplates: $('nameplates'), popups: $('popups'), feed: $('feed'),
-  reloadPanel: $('reloadPanel'), reloadText: $('reloadText'), reloadFill: $('reloadFill'), deathBanner: $('deathBanner'), deathSub: $('deathSub'),
+  reloadPanel: $('reloadPanel'), reloadText: $('reloadText'), reloadFill: $('reloadFill'), shellBar: $('shellBar'), shellInfo: $('shellInfo'), deathBanner: $('deathBanner'), deathSub: $('deathSub'),
   minimap: $('minimap'), tankStatus: $('tankStatusCanvas'), tpName: $('tpName'), tpClass: $('tpClass'), tpTeam: $('tpTeam'),
   hpFill: $('hpFill'), hpText: $('hpText'), copyHudBtn: $('copyHudBtn'), pauseOverlay: $('pauseOverlay'), pauseCard: $('pauseCard'),
   pauseTitle: $('pauseTitle'), pauseText: $('pauseText'), pauseResumeBtn: $('pauseResumeBtn'), pauseCopyBtn: $('pauseCopyBtn'), pauseLeaveBtn: $('pauseLeaveBtn'),
@@ -749,10 +905,11 @@ class SoundEngine {
     this._noise({ color: 'pink', type: 'lowpass', freq: 440, dur: 0.085, vol: 0.16 * vol, delay, reverb: 0.05 });
     this._tone({ type: 'triangle', freq: baseFreq * 3.1, freqEnd: baseFreq * 2.2, dur: 0.07, vol: 0.045 * vol, delay: delay + 0.004, reverb: 0.05 });
   }
-  fire(own, vol) {
+  fire(own, vol, kind) {
     if (!this.ready) return;
+    kind = kind || 'AP';
     const v = clamp(vol === undefined ? 1 : vol, 0.07, 1.25), c = this.ctx;
-    // supersonic crack + muzzle blast
+    // supersonic crack + muzzle blast (shared by all shells)
     this._noise({ color: 'white', type: 'highpass', freq: 2500, dur: 0.032, vol: 0.72 * v, attack: 0.0008, reverb: 0.14 });
     this._noise({ color: 'pink', type: 'bandpass', freq: 1100, freqEnd: 320, q: 0.6, dur: 0.18, vol: 0.55 * v, attack: 0.001, reverb: 0.28 });
     this._noise({ color: 'brown', type: 'lowpass', freq: 1700, freqEnd: 85, q: 0.8, dur: 0.82, vol: 0.9 * v, attack: 0.002, reverb: 0.62 });
@@ -765,6 +922,22 @@ class SoundEngine {
     this._noise({ color: 'brown', type: 'lowpass', freq: 520, dur: 0.34, vol: 0.14 * v, delay: 0.27, reverb: 0.45, pan: -0.15 });
     this._noise({ color: 'brown', type: 'lowpass', freq: 300, dur: 0.46, vol: 0.08 * v, delay: 0.56, reverb: 0.5, pan: 0.18 });
     if (own) this._noise({ color: 'pink', type: 'bandpass', freq: 520, q: 1.1, dur: 0.09, vol: 0.11 * v, delay: 0.03, reverb: 0.1 });
+    if (kind === 'APCR') {
+      // needle-like supersonic snap with a shorter, drier report
+      this._noise({ color: 'white', type: 'highpass', freq: 3600, dur: 0.026, vol: 0.46 * v, attack: 0.0006, reverb: 0.1 });
+      this._tone({ type: 'triangle', freq: 1500, freqEnd: 520, dur: 0.06, vol: 0.085 * v, attack: 0.001, reverb: 0.12 });
+      this._noise({ color: 'pink', type: 'bandpass', freq: 2600, freqEnd: 900, q: 1.2, dur: 0.1, vol: 0.16 * v, attack: 0.001, delay: 0.01, reverb: 0.2 });
+    } else if (kind === 'HEAT') {
+      // compressed metallic punch followed by a hissing jet of gases
+      this._tone({ type: 'square', freq: 305, freqEnd: 70, dur: 0.12, vol: 0.14 * v, attack: 0.001, distort: true, drive: 1.8, reverb: 0.3 });
+      this._noise({ color: 'pink', type: 'bandpass', freq: 1550, freqEnd: 480, q: 0.9, dur: 0.34, vol: 0.28 * v, attack: 0.002, delay: 0.02, reverb: 0.45 });
+      this._noise({ color: 'white', type: 'highpass', freq: 4200, dur: 0.3, vol: 0.07 * v, attack: 0.05, delay: 0.06, reverb: 0.3 });
+    } else if (kind === 'HE') {
+      // heavy high-explosive round: deeper, longer blast with rattling low end
+      this._noise({ color: 'brown', type: 'lowpass', freq: 1100, freqEnd: 50, dur: 1.15, vol: 0.5 * v, attack: 0.004, delay: 0.008, reverb: 0.72 });
+      this._tone({ type: 'sine', freq: 62, freqEnd: 18, dur: 1.05, vol: 0.5 * v, attack: 0.004, distort: true, drive: 2.0, reverb: 0.5 });
+      this._noise({ color: 'brown', type: 'lowpass', freq: 260, dur: 0.6, vol: 0.16 * v, delay: 0.36, reverb: 0.6, pan: 0.2 });
+    }
   }
   reloadClicks(total) {
     if (!this.ready) return;
@@ -969,14 +1142,21 @@ function generateWorldData() {
 function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; }
 const textures = {};
 
+function drawStar(g, cx, cy, R, color, alpha) {
+  g.save(); g.globalAlpha = alpha; g.fillStyle = color; g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? R : R * 0.42, a = -Math.PI / 2 + i * Math.PI / 5;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath(); g.fill(); g.restore();
+}
 function makeCamoTexture(cls) {
   const c = makeCanvas(256), g = c.getContext('2d');
-  const palettes = {
-    LT: { base: '#5f6b42', blobs: ['#3e4c2d', '#7c7244', '#8a8254', '#313c25'], specks: ['#a39a6a', '#2b3522'] },
-    ST: { base: '#4c5a34', blobs: ['#2f3c25', '#6b5b3c', '#6d7045', '#232e1c'], specks: ['#9c9469', '#1f291a'] },
-    TT: { base: '#3f4c2f', blobs: ['#26311f', '#5b4a32', '#555d3b', '#1a2216'], specks: ['#8f875e', '#182013'] }
-  };
-  const pal = palettes[cls], rng = mulberry32(cls.charCodeAt(0) * 991 + cls.charCodeAt(1) * 131 + 7);
+  const spec = CLASSES[cls] || CLASSES[DEFAULT_CLASS];
+  const pal = CAMO_PALETTES[spec.nation] || CAMO_PALETTES.USSR;
+  let seed = 7; for (let i = 0; i < cls.length; i++) seed = (seed * 131 + cls.charCodeAt(i) * 17) >>> 0;
+  const rng = mulberry32(seed);
   g.fillStyle = pal.base; g.fillRect(0, 0, 256, 256);
   // soft tonal clouds
   for (let i = 0; i < 26; i++) {
@@ -1006,6 +1186,13 @@ function makeCamoTexture(cls) {
   }
   // sun-bleached dust film lifts the whole camouflage slightly under the overcast sky
   g.fillStyle = 'rgba(216,208,178,0.22)'; g.fillRect(0, 0, 256, 256);
+  // nation marking: red star (USSR), Balkenkreuz (Germany), white star (USA)
+  if (spec.nation === 'USSR') drawStar(g, 66, 70, 18, '#b3362c', 0.86);
+  else if (spec.nation === 'USA') drawStar(g, 66, 70, 20, '#e9e4d3', 0.84);
+  else {
+    g.save(); g.globalAlpha = 0.84; g.fillStyle = '#e6e1d2'; g.fillRect(44, 62, 44, 14); g.fillRect(59, 47, 14, 44);
+    g.fillStyle = '#151816'; g.fillRect(47, 65, 38, 8); g.fillRect(62, 50, 8, 38); g.restore();
+  }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
   return t;
 }
@@ -1291,7 +1478,7 @@ skyDome.renderOrder = -10; skyDome.frustumCulled = false; scene.add(skyDome);
 })();
 
 generateWorldData();
-textures.camo = { LT: makeCamoTexture('LT'), ST: makeCamoTexture('ST'), TT: makeCamoTexture('TT') };
+textures.camo = {}; for (const vid of VEHICLE_IDS) textures.camo[vid] = makeCamoTexture(vid);
 textures.brick = makeBrickTexture(); textures.bark = makeBarkTexture(); textures.log = makeLogTexture();
 textures.roof = makeRoofTexture(); textures.tread = makeTreadTexture();
 textures.glow = makeGlowTexture(); textures.sandbag = makeSandbagTexture();
@@ -2173,7 +2360,8 @@ const tankGeoms = {};
 function getTankGeo(key, make) { if (!tankGeoms[key]) tankGeoms[key] = make(); return tankGeoms[key]; }
 
 function buildTankMesh(clsId, team) {
-  const spec = CLASSES[clsId], M = getTankMaterials(clsId), ts = spec.turretScale;
+  const spec = CLASSES[clsId], M = getTankMaterials(clsId), ts = spec.turretScale, S = spec.style || {};
+  const isLT = spec.classId === 'LT', isTT = spec.classId === 'TT';
   const group = new THREE.Group();
   const addBox = (parent, mat, w, h, d, x, y, z, rx, ry, rz) => {
     const m = new THREE.Mesh(getTankGeo(`box_${w}_${h}_${d}`, () => new THREE.BoxGeometry(w, h, d)), mat);
@@ -2195,14 +2383,23 @@ function buildTankMesh(clsId, team) {
   addBox(group, M.steel, 2.2, 0.08, 0.85, 0, 1.61, -1.35);
   for (let i = 0; i < 4; i++) addBox(group, M.barrel, 2.05, 0.05, 0.07, 0, 1.66, -1.65 + i * 0.2);
   addBox(group, M.hullDark, 1.5, 0.34, 0.5, 0, 1.28, -2.62);
-  // Tracks and running gear
+  // Nation/model extras: side skirts (Schürzen), spare track links on the glacis, tow cables
+  if (S.spareTracks) {
+    addBox(group, M.track, 1.55, 0.3, 0.12, 0, 1.14, 2.3, -0.35, 0, 0);
+    addBox(group, M.steel, 0.14, 0.14, 3.6, 1.68, 1.46, 0.5); addBox(group, M.steel, 0.14, 0.14, 3.6, -1.68, 1.46, 0.5);
+  }
+  if (S.schurzen) {
+    for (const sx of [-1, 1]) for (let k = 0; k < 2; k++) addBox(group, M.hullDark, 0.06, 0.6, 2.16, sx * 1.88, 1.06, -1.12 + k * 2.24);
+  }
+  // Tracks and running gear (road-wheel count and diameter differ per machine)
+  const wheelR = S.wheelR || 0.43, wheelY = S.wheelY || 0.58, nW = S.wheels || 6;
   for (const sx of [-1, 1]) {
     addBox(group, M.track, 0.68, 0.9, 5.62, sx * 1.62, 0.64, 0);
     addBox(group, M.track, 0.5, 0.14, 5.72, sx * 1.62, 1.12, 0);
-    for (let i = 0; i < 6; i++) {
-      const z = -2.0 + i * 0.8;
-      const wheel = addCyl(group, M.wheel, 0.43, 0.43, 0.52, 14, sx * 1.64, 0.58, z, 0, 0, Math.PI / 2);
-      addCyl(group, M.hub, 0.2, 0.2, 0.56, 10, sx * 1.64, 0.58, z, 0, 0, Math.PI / 2);
+    for (let i = 0; i < nW; i++) {
+      const z = nW > 1 ? -2.0 + i * (4.0 / (nW - 1)) : 0;
+      addCyl(group, M.wheel, wheelR, wheelR, 0.52, 14, sx * 1.64, wheelY, z, 0, 0, Math.PI / 2);
+      addCyl(group, M.hub, wheelR * 0.42, wheelR * 0.42, 0.56, 10, sx * 1.64, wheelY, z, 0, 0, Math.PI / 2);
     }
     addCyl(group, M.wheel, 0.46, 0.46, 0.52, 14, sx * 1.64, 0.94, 2.48, 0, 0, Math.PI / 2);
     addCyl(group, M.wheel, 0.42, 0.42, 0.52, 14, sx * 1.64, 0.92, -2.48, 0, 0, Math.PI / 2);
@@ -2213,48 +2410,85 @@ function buildTankMesh(clsId, team) {
     addCyl(group, M.glass, 0.085, 0.085, 0.08, 10, sx * 1.02, 1.58, 2.01, Math.PI / 2, 0, 0);
     addBox(group, M.steel, 0.16, 0.18, 0.4, sx * 1.56, 0.72, 2.86);
   }
-  // Turret (independent rotation)
-  const turret = new THREE.Group(); turret.position.set(0, 1.58, -0.15); turret.scale.setScalar(ts); group.add(turret);
-  addCyl(turret, M.steel, 0.9, 0.96, 0.22, 16, 0, 0.08, 0);
-  const domeGeo = getTankGeo('turretDome', () => {
-    const g = new THREE.CylinderGeometry(0.84, 1.08, 0.7, 8, 1); g.rotateY(Math.PI / 8); return g;
-  });
-  const dome = new THREE.Mesh(domeGeo, M.hull); dome.position.set(0, 0.5, -0.03); dome.scale.z = 1.14; dome.castShadow = true; dome.receiveShadow = true; turret.add(dome);
-  addBox(turret, M.hull, 1.5, 0.5, 1.05, 0, 0.44, 0.72, 0.05, 0, 0);               // turret front cheeks
-  addBox(turret, M.steel, 0.78, 0.46, 0.46, 0, 0.43, 1.26);                         // mantlet
-  addCyl(turret, M.hullDark, 0.35, 0.37, 0.27, 10, -0.3, 0.98, -0.22);              // commander cupola
-  addCyl(turret, M.steel, 0.27, 0.27, 0.06, 10, -0.3, 1.13, -0.22);
-  addCyl(turret, M.hullDark, 0.28, 0.3, 0.16, 10, 0.36, 0.92, -0.25);               // loader hatch
-  addBox(turret, M.hullDark, 1.25, 0.34, 0.42, 0, 0.53, -1.02);                     // rear bustle
-  addBox(turret, M.steel, 0.48, 0.16, 0.3, -0.48, 0.98, -0.55);
-  addBox(turret, M.steel, 0.26, 0.26, 0.26, 0.42, 0.68, 0.82);
-  addCyl(turret, M.glass, 0.06, 0.06, 0.08, 8, 0.42, 0.68, 0.97, Math.PI / 2, 0, 0);
+  // Turret (independent rotation): welded box turrets for German machines, cast/rounded domes for the rest
+  const tw = S.turretW || 1, tl = S.turretL || 1.1, th = S.turretH || 0.68, cup = S.cupola || 0.32, mw = S.mantletW || 0.8;
+  const turret = new THREE.Group(); turret.position.set(0, 1.58, S.turretZ !== undefined ? S.turretZ : -0.15); turret.scale.setScalar(ts); group.add(turret);
+  addCyl(turret, M.steel, 0.9 * Math.min(1.05, tw), 0.96 * Math.min(1.05, tw), 0.22, 16, 0, 0.08, 0);
+  let gunY = 0.42, mantletZ = 1.42, roofY = 0.86, cupX = -0.3;
+  if (S.turret === 'box') {
+    const bw = 1.5 * tw, bl = 1.55 * tl;
+    roofY = 0.16 + th;
+    addBox(turret, M.hull, bw, th, bl, 0, 0.16 + th * 0.5, -0.08);
+    addBox(turret, M.hull, bw * 0.86, th * 0.46, 0.44, 0, 0.16 + th * 0.26, bl * 0.5 + 0.03, 0.32, 0, 0);   // sloped front plate
+    addBox(turret, M.hullDark, bw * 0.7, th * 0.52, 0.62, 0, 0.16 + th * 0.28, -bl * 0.5 - 0.26);               // rear stowage box
+    if (S.bustle) addBox(turret, M.hull, bw * 0.56, th * 0.34, 0.3, 0, 0.16 + th * 0.6, -bl * 0.5 - 0.56);       // big rear bustle (Panther/Tiger)
+    cupX = -bw * 0.24;
+    addCyl(turret, M.hullDark, cup, cup * 1.06, 0.22, 10, cupX, roofY + 0.11, -bl * 0.16);
+    addCyl(turret, M.steel, cup * 0.78, cup * 0.78, 0.06, 10, cupX, roofY + 0.25, -bl * 0.16);
+    addCyl(turret, M.hullDark, cup * 0.72, cup * 0.76, 0.14, 10, bw * 0.26, roofY + 0.07, -bl * 0.18);
+    addBox(turret, M.steel, mw, 0.5, 0.4, 0, 0.16 + th * 0.5, bl * 0.5 + 0.16);                                   // mantlet block
+    gunY = 0.16 + th * 0.5; mantletZ = bl * 0.5 + 0.36;
+  } else {
+    const sides = S.sides || 10;
+    roofY = 0.16 + th;
+    const domeGeo = getTankGeo(`dome_${clsId}`, () => {
+      const g = new THREE.CylinderGeometry(0.82 * tw, 1.08 * tw, th, sides, 1);
+      g.rotateY(Math.PI / Math.max(4, sides));
+      return g;
+    });
+    const dome = new THREE.Mesh(domeGeo, M.hull); dome.position.set(0, 0.16 + th * 0.5, -0.05); dome.scale.z = tl;
+    dome.castShadow = true; dome.receiveShadow = true; turret.add(dome);
+    addBox(turret, M.hull, 1.46 * tw, th * 0.6, 0.5, 0, 0.2 + th * 0.34, 0.64 * tl, 0.08, 0, 0);                // front cheeks
+    addCyl(turret, M.hull, 0.6 * tw, 0.64 * tw, 0.08, 12, 0, roofY + 0.02, -0.05);                              // roof plate
+    cupX = -0.62 * tw;
+    addCyl(turret, M.hullDark, cup, cup * 1.08, 0.24, 10, cupX, roofY + 0.15, -0.2 * tl);                      // commander cupola
+    addCyl(turret, M.steel, cup * 0.78, cup * 0.78, 0.06, 10, cupX, roofY + 0.3, -0.2 * tl);
+    addCyl(turret, M.hullDark, 0.26, 0.28, 0.13, 10, 0.4 * tw, roofY + 0.08, -0.16 * tl);                      // loader hatch
+    if (S.bustle) addBox(turret, M.hullDark, 1.12 * tw, 0.3 * th + 0.12, 0.42, 0, 0.34 + th * 0.42, -0.86 * tl);
+    addCyl(turret, M.steel, 0.3, 0.32, 0.5, 10, 0, 0.2 + th * 0.48, 0.95 * tl, Math.PI / 2, 0, 0);            // rounded mantlet
+    addBox(turret, M.steel, Math.min(1.0, mw), th * 0.6, 0.36, 0, 0.2 + th * 0.46, 1.04 * tl);
+    addBox(turret, M.steel, 0.26, 0.24, 0.26, 0.42 * tw, roofY + 0.1, 0.72 * tl);
+    addCyl(turret, M.glass, 0.055, 0.055, 0.08, 8, 0.42 * tw, roofY + 0.1, 0.86 * tl, Math.PI / 2, 0, 0);
+    gunY = 0.2 + th * 0.46; mantletZ = 1.26 * tl;
+  }
   // Antenna + tiny team flag
-  addCyl(turret, M.steel, 0.022, 0.028, 2.5, 5, -0.58, 1.55, -0.82, 0.12, 0, -0.06);
+  addCyl(turret, M.steel, 0.022, 0.028, 2.5, 5, -0.66, roofY + 0.55, -0.86, 0.12, 0, -0.06);
   const flagMat = new THREE.MeshBasicMaterial({ color: TEAM_HEX[team], side: THREE.DoubleSide });
-  const flag = new THREE.Mesh(getTankGeo('turretFlag', () => new THREE.PlaneGeometry(0.62, 0.36)), flagMat);
-  flag.position.set(-0.6, 2.6, -1.0); flag.rotation.y = 0.2; turret.add(flag);
+  const flag = new THREE.Mesh(getTankGeo('turretFlag', () => new THREE.PlaneGeometry(0.42, 0.24)), flagMat);
+  flag.position.set(-0.7, roofY + 1.62, -1.04); flag.rotation.y = 0.2; turret.add(flag);
   // Gun: independent elevation + recoil group
-  const gun = new THREE.Group(); gun.position.set(0, 0.42, 1.42); turret.add(gun);
+  const gun = new THREE.Group(); gun.position.set(0, gunY, mantletZ); turret.add(gun);
   const barrel = new THREE.Group(); gun.add(barrel);
-  const bLen = spec.barrelLen, bR = clsId === 'TT' ? 0.15 : (clsId === 'LT' ? 0.095 : 0.12);
+  const bLen = spec.barrelLen, bR = spec.barrelR || (isTT ? 0.15 : (isLT ? 0.095 : 0.12));
   const mainBarrel = new THREE.Mesh(getTankGeo(`barrel_${bLen}_${bR}`, () => { const g = new THREE.CylinderGeometry(bR * 0.86, bR, bLen, 12); g.rotateX(Math.PI / 2); return g; }), M.barrel);
   mainBarrel.position.z = bLen / 2; mainBarrel.castShadow = true; barrel.add(mainBarrel);
-  const sleeve = new THREE.Mesh(getTankGeo('sleeve', () => { const g = new THREE.CylinderGeometry(0.21, 0.19, 0.72, 12); g.rotateX(Math.PI / 2); return g; }), M.steel);
+  const sleeveR = Math.min(0.25, Math.max(0.12, bR * 1.7));
+  const sleeve = new THREE.Mesh(getTankGeo(`sleeve_${sleeveR.toFixed(2)}`, () => { const g = new THREE.CylinderGeometry(sleeveR * 1.05, sleeveR * 0.95, 0.72, 12); g.rotateX(Math.PI / 2); return g; }), M.steel);
   sleeve.position.z = 0.52; sleeve.castShadow = true; barrel.add(sleeve);
-  const brake = new THREE.Mesh(getTankGeo(`brake_${clsId}`, () => { const g = new THREE.CylinderGeometry(bR * 1.55, bR * 1.55, 0.56, 12); g.rotateX(Math.PI / 2); return g; }), M.barrel);
-  brake.position.z = bLen + 0.04; brake.castShadow = true; barrel.add(brake);
-  const brakeBand = new THREE.Mesh(getTankGeo('brakeBand', () => { const g = new THREE.BoxGeometry(bR * 3.5, bR * 1.2, 0.2); return g; }), M.steel);
-  brakeBand.position.z = bLen + 0.04; barrel.add(brakeBand);
   // Muzzle bore (dark disc)
-  const bore = new THREE.Mesh(getTankGeo('bore', () => new THREE.CircleGeometry(bR * 1.05, 12)), new THREE.MeshBasicMaterial({ color: 0x050505 }));
-  bore.position.z = bLen + 0.33; barrel.add(bore);
+  const bore = new THREE.Mesh(getTankGeo(`bore_${clsId}`, () => new THREE.CircleGeometry(bR * 1.05, 12)), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+  if (spec.brake) {
+    const brake = new THREE.Mesh(getTankGeo(`brake_${clsId}`, () => { const g = new THREE.CylinderGeometry(bR * 1.55, bR * 1.55, 0.56, 12); g.rotateX(Math.PI / 2); return g; }), M.barrel);
+    brake.position.z = bLen + 0.04; brake.castShadow = true; barrel.add(brake);
+    const brakeBand = new THREE.Mesh(getTankGeo(`brakeBand_${clsId}`, () => new THREE.BoxGeometry(bR * 3.5, bR * 1.2, 0.2)), M.steel);
+    brakeBand.position.z = bLen + 0.04; barrel.add(brakeBand);
+    bore.position.z = bLen + 0.33;
+  } else {
+    // simple muzzle collar instead of a brake
+    const collar = new THREE.Mesh(getTankGeo(`collar_${clsId}`, () => { const g = new THREE.CylinderGeometry(bR * 1.25, bR * 1.3, 0.24, 12); g.rotateX(Math.PI / 2); return g; }), M.steel);
+    collar.position.z = bLen - 0.1; collar.castShadow = true; barrel.add(collar);
+    bore.position.z = bLen + 0.03;
+  }
+  barrel.add(bore);
   // Team recognition ring under the tank
   const ring = new THREE.Mesh(getTankGeo('teamRing', () => { const g = new THREE.RingGeometry(2.95, 3.16, 40); g.rotateX(-Math.PI / 2); return g; }),
     new THREE.MeshBasicMaterial({ color: TEAM_HEX[team], transparent: true, opacity: 0.62, depthWrite: false }));
   ring.position.y = 0.16; group.add(ring);
   // Collision silhouette extras: stowage boxes on fenders
   addBox(group, M.hullDark, 0.46, 0.28, 1.1, 1.6, 1.56, -1.2); addBox(group, M.hullDark, 0.46, 0.28, 0.8, -1.6, 1.56, -1.55);
+  // Slimmer hull: squeeze the whole model along local X, keeping the team ring perfectly round in world space
+  group.scale.x = TANK_WIDTH_SCALE;
+  ring.scale.x = 1 / TANK_WIDTH_SCALE;
   return { group, turret, gun, barrel, ring, flag };
 }
 // ---------------------------------------------------------------------
@@ -2262,7 +2496,7 @@ function buildTankMesh(clsId, team) {
 // ---------------------------------------------------------------------
 const game = {
   state: 'menu', role: 'none', offline: false, roomCode: null, localId: null, localTeam: 0,
-  myName: 'Стрелок', myClass: 'ST', fillBots: true,
+  myName: 'Стрелок', myClass: DEFAULT_CLASS, fillBots: true, shell: 'AP',
   lobby: [], tanks: [], bullets: [], events: [],
   roundTimeLeft: ROUND_TIME, roundElapsed: 0, score: [0, 0], winner: null, reason: '',
   snapAcc: 0, nextBulletId: 1, nextPid: 1, botSeq: 1, signalIndex: 0,
@@ -2273,7 +2507,8 @@ const game = {
 const keys = { w: false, s: false, a: false, d: false, al: false, ar: false, au: false, ad: false };
 const net = { peer: null, conn: null, conns: new Map(), openTimer: 0, joinTimer: 0, pingTimer: 0, destroying: false };
 const showcase = { group: null, tank: null, mesh: null, cls: null, angle: 0.7 };
-let selectedClass = 'ST';
+let selectedClass = DEFAULT_CLASS;
+let selectedNation = CLASSES[DEFAULT_CLASS].nation;
 
 function sanitizeName(s, fallback) {
   const v = String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
@@ -2330,17 +2565,52 @@ function setMenuStatus(msg, kind) { ui.menuStatus.textContent = msg || ''; ui.me
 function fmtSeconds(x) { return Math.max(0, x).toFixed(1); }
 
 function updateClassBrief() {
-  const c = CLASSES[selectedClass];
-  ui.classBrief.innerHTML = `<span class="brief-role">${c.role}</span>${c.desc}<br><span style="color:#a9b49d;font-size:11.5px">Броня (лоб/борт/корма) ${c.armor.front}/${c.armor.side}/${c.armor.rear} · Урон ${c.damage} · Пробитие ${c.pen} · Перезарядка ${c.reload.toFixed(1)} с · ${c.hp} HP</span>`;
-  ui.tpClass.textContent = c.label;
+  const c = CLASSES[selectedClass] || CLASSES[DEFAULT_CLASS];
+  ui.classBrief.innerHTML = `<span class="brief-role">${c.role}</span>${c.desc}<br><span style="color:#a9b49d;font-size:11.5px">Броня (лоб/борт/корма) ${c.armor.front}/${c.armor.side}/${c.armor.rear} · Орудие ${c.caliber || '—'} · Урон ${c.damage} · Пробитие ${c.pen} · Перезарядка ${c.reload.toFixed(1)} с · ${c.hp} HP · ${c.speed} км/ч</span>`;
+  ui.tpClass.textContent = c.name;
+}
+function setNationTabsUI() {
+  if (!ui.nationTabs) return;
+  for (const btn of ui.nationTabs.children) {
+    const on = btn.dataset.nation === selectedNation;
+    btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+}
+function renderVehicleCards() {
+  if (!ui.classGrid) return;
+  const ids = vehiclesOfNation(selectedNation);
+  ui.classGrid.innerHTML = ids.map(id => {
+    const v = CLASSES[id], checked = id === selectedClass, meta = CLASS_META[v.classId];
+    return `<label class="class-card${checked ? ' active' : ''}" data-cls="${id}">
+      <input type="radio" name="tankClass" value="${id}"${checked ? ' checked' : ''} aria-label="${escapeHtml(v.name)} — ${meta.name.toLowerCase()} (${v.label})">
+      <span class="cc-glyph">${v.glyph}</span><span class="cc-code">${escapeHtml(v.name)}</span>
+      <span class="cc-name">${meta.name}</span><span class="cc-brand">${escapeHtml(v.nationLabel)} · ${v.label}</span>
+    </label>`;
+  }).join('');
 }
 function updateNameCounter() { ui.nameCounter.textContent = String(ui.callsign.value.length).padStart(2, '0') + ' / 16'; }
 function syncSelectedClassUI() {
+  if (!CLASSES[selectedClass]) selectedClass = DEFAULT_CLASS;
+  selectedNation = CLASSES[selectedClass].nation;
+  renderVehicleCards(); setNationTabsUI();
   document.querySelectorAll('.class-card').forEach(card => card.classList.toggle('active', card.dataset.cls === selectedClass));
   updateClassBrief(); updateNameCounter();
   if (game.state === 'menu' || game.state === 'lobby') buildShowcase(selectedClass);
-  safeStoreSet('bf_class_v1', selectedClass);
+  safeStoreSet('bf_class_v1', selectedClass); safeStoreSet('bf_nation_v1', selectedNation);
   if (game.state === 'menu') ui.tpName.textContent = readCallsign();
+}
+function selectNation(nation) {
+  if (!NATIONS.some(n => n.id === nation)) return false;
+  if (!CLASSES[selectedClass] || CLASSES[selectedClass].nation !== nation) selectedClass = vehicleByClass(nation, 'ST');
+  selectedNation = nation;
+  syncSelectedClassUI(); sound.uiTap();
+  return true;
+}
+function selectVehicle(id) {
+  if (!CLASSES[id]) return false;
+  selectedClass = id; selectedNation = CLASSES[id].nation;
+  syncSelectedClassUI(); sound.uiTap();
+  return true;
 }
 
 function renderLobby() {
@@ -2356,7 +2626,8 @@ function renderLobby() {
       const p = byTeam[team] && byTeam[team][i];
       const isHost = p && p.host;
       if (p) {
-        html += `<div class="slot team-${team}"><div class="sl-head"><span>${TEAM_NAMES[team]}</span><span>${isHost ? 'Хост' : 'Игрок'}</span></div><div class="sl-name">${escapeHtml(p.name)}</div><div class="sl-sub">${CLASSES[p.cls].label} · ${CLASSES[p.cls].name}</div></div>`;
+        const clsInfo = CLASSES[p.cls] || CLASSES[DEFAULT_CLASS];
+        html += `<div class="slot team-${team}"><div class="sl-head"><span>${TEAM_NAMES[team]}</span><span>${isHost ? 'Хост' : 'Игрок'}</span></div><div class="sl-name">${escapeHtml(p.name)}</div><div class="sl-sub">${clsInfo.label} · ${escapeHtml(clsInfo.name)}</div></div>`;
       } else {
         html += `<div class="slot team-${team} empty"><div class="sl-head"><span>${TEAM_NAMES[team]}</span><span>Свободно</span></div><div class="sl-name">— слот ${i + 1}</div><div class="sl-sub">${game.fillBots ? 'Займёт бот' : 'Пусто'}</div></div>`;
       }
@@ -2514,7 +2785,15 @@ let botNameCursor = 0;
 
 function defaultInput(yaw) { return { f: 0, r: 0, aimYaw: yaw || 0, aimPitch: 0, fire: false }; }
 function makeBotBrain() {
-  return { targetId: null, retarget: 0, repath: 0, path: null, pathIdx: 0, fireDelay: 0.7 + Math.random() * 0.9, noisePhase: Math.random() * TAU, reverseT: 0, reverseSteer: 1, lastX: 0, lastZ: 0, stuckT: 0, lastF: 0, strafe: Math.random() < 0.5 ? -1 : 1, range: 34 + Math.random() * 30 };
+  return { targetId: null, retarget: 0, repath: 0, path: null, pathIdx: 0, fireDelay: 0.7 + Math.random() * 0.9, noisePhase: Math.random() * TAU, reverseT: 0, reverseSteer: 1, lastX: 0, lastZ: 0, stuckT: 0, lastF: 0, strafe: Math.random() < 0.5 ? -1 : 1, range: 34 + Math.random() * 30, shell: 'AP' };
+}
+function pickBotShell(target) {
+  const r = Math.random();
+  if (!target) return 'AP';
+  const cid = CLASSES[target.cls] ? CLASSES[target.cls].classId : 'ST';
+  if (cid === 'TT') return r < 0.45 ? 'HEAT' : (r < 0.85 ? 'APCR' : 'AP');
+  if (cid === 'LT') return r < 0.55 ? 'HE' : (r < 0.85 ? 'APCR' : 'AP');
+  return r < 0.35 ? 'HE' : (r < 0.65 ? 'APCR' : (r < 0.8 ? 'HEAT' : 'AP'));
 }
 function nextBotName(used) {
   for (let k = 0; k < BOT_NAMES.length; k++) { const n = BOT_NAMES[(botNameCursor++) % BOT_NAMES.length]; if (!used.has(n)) { used.add(n); return n; } }
@@ -2525,8 +2804,8 @@ function makeTankState(p, team, slot, yaw) {
   return {
     id: p.id, name: p.name, cls: p.cls, team, slot, isBot: !!p.bot, isHuman: !p.bot, disconnected: false,
     x: sp.x, z: sp.z, yaw, speed: 0, turretYaw: yaw, barrelPitch: 0,
-    hp: spec.hp, maxHp: spec.hp, reload: 0, alive: true, respawnTimer: 0, spread: spec.spreadMin,
-    damage: 0, frags: 0, ricochets: 0, deaths: 0, shotAge: 99, input: defaultInput(yaw), bot: null, lastHitBy: null
+    hp: spec.hp, maxHp: spec.hp, reload: 0, reloadTotal: spec.reload, alive: true, respawnTimer: 0, spread: spec.spreadMin,
+    shell: 'AP', damage: 0, frags: 0, ricochets: 0, deaths: 0, shotAge: 99, input: defaultInput(yaw), bot: null, lastHitBy: null
   };
 }
 function buildTanksForRound() {
@@ -2537,16 +2816,15 @@ function buildTanksForRound() {
     for (let team = 0; team < 2; team++) {
       while (lists[team].length < MAX_TEAM) {
         const slot = lists[team].length;
-        const classCycle = team === 0 ? ['TT', 'ST', 'LT', 'ST'] : ['ST', 'TT', 'LT', 'ST'];
-        const cls = classCycle[(slot + game.botSeq + team) % 4];
+        const cls = VEHICLE_IDS[(slot * 3 + team * 4 + game.botSeq) % VEHICLE_IDS.length];
         const name = nextBotName(used);
         lists[team].push({ id: 'bot_' + team + '_' + slot + '_' + (game.botSeq++), name, cls, team, bot: true });
       }
     }
   }
   // an empty enemy team would make the round pointless — fall back to bots
-  if (lists[1].length === 0 && lists[0].length > 0) { game.fillBots = true; while (lists[1].length < MAX_TEAM) { const slot = lists[1].length; lists[1].push({ id: 'bot_1_' + slot + '_' + (game.botSeq++), name: nextBotName(new Set(game.lobby.map(p => p.name))), cls: CLASS_IDS[(slot + 1) % 3], team: 1, bot: true }); } }
-  if (lists[0].length === 0) { lists[0].push({ id: 'bot_0_0_' + (game.botSeq++), name: 'Гром', cls: 'ST', team: 0, bot: true }); }
+  if (lists[1].length === 0 && lists[0].length > 0) { game.fillBots = true; while (lists[1].length < MAX_TEAM) { const slot = lists[1].length; lists[1].push({ id: 'bot_1_' + slot + '_' + (game.botSeq++), name: nextBotName(new Set(game.lobby.map(p => p.name))), cls: VEHICLE_IDS[(slot + 1) % VEHICLE_IDS.length], team: 1, bot: true }); } }
+  if (lists[0].length === 0) { lists[0].push({ id: 'bot_0_0_' + (game.botSeq++), name: 'Гром', cls: DEFAULT_CLASS, team: 0, bot: true }); }
   const tanks = [];
   for (let team = 0; team < 2; team++) {
     const yaw = team === 0 ? Math.PI : 0;
@@ -2628,33 +2906,50 @@ function getMuzzlePos(x, z, yaw, pitch, spec) {
   return { x: x + dx * spec.muzzleLen, y: base + spec.muzzleHeight + dy * spec.muzzleLen, z: z + dz * spec.muzzleLen };
 }
 function fireTank(t) {
-  const spec = CLASSES[t.cls];
+  const spec = CLASSES[t.cls], sh = getShell(t.shell);
   if (!t.alive || t.reload > 0.001) return false;
-  const rr = Math.sqrt(Math.random()) * t.spread, th = Math.random() * TAU;
+  const speed = spec.shellSpeed * sh.speedMul;
+  const rr = Math.sqrt(Math.random()) * t.spread * sh.spreadMul, th = Math.random() * TAU;
   const shotYaw = t.turretYaw + Math.cos(th) * rr / Math.max(0.35, Math.cos(t.barrelPitch));
   const shotPitch = t.barrelPitch + Math.sin(th) * rr;
   const cp = Math.cos(shotPitch);
   const dir = { x: Math.sin(shotYaw) * cp, y: Math.sin(shotPitch), z: Math.cos(shotYaw) * cp };
   const m = getMuzzlePos(t.x, t.z, t.turretYaw, t.barrelPitch, spec);
   const b = {
-    id: game.nextBulletId++, owner: t.id, team: t.team, cls: t.cls,
+    id: game.nextBulletId++, owner: t.id, team: t.team, cls: t.cls, shell: sh.id,
     x: m.x, y: m.y, z: m.z, px: m.x, py: m.y, pz: m.z,
-    vx: dir.x * spec.shellSpeed, vy: dir.y * spec.shellSpeed, vz: dir.z * spec.shellSpeed,
+    vx: dir.x * speed, vy: dir.y * speed, vz: dir.z * speed,
     distLeft: spec.range, age: 0, ricochets: 0, dead: false, ignoreId: null, ignoreT: 0
   };
   game.bullets.push(b);
-  t.reload = spec.reload; t.shotAge = 0; t.spread = Math.min(0.07, t.spread + spec.spreadRot * 0.6);
-  emitEvent({ t: 'shot', id: t.id, cls: t.cls, x: m.x, y: m.y, z: m.z, team: t.team, owner: t.id });
+  const reload = spec.reload * sh.reloadMul;
+  t.reload = reload; t.reloadTotal = reload; t.shotAge = 0; t.spread = Math.min(0.07, t.spread + spec.spreadRot * 0.6 * sh.spreadMul);
+  emitEvent({ t: 'shot', id: t.id, cls: t.cls, x: m.x, y: m.y, z: m.z, team: t.team, owner: t.id, sh: sh.id });
   return true;
 }
-
 function segmentTankHit(px, py, pz, nx, ny, nz, t) {
-  const base = getTerrainHeight(t.x, t.z), R = 2.95;
-  const dx = nx - px, dz = nz - pz, len2 = dx * dx + dz * dz;
-  let tt = 0;
-  if (len2 > 1e-9) tt = clamp(((t.x - px) * dx + (t.z - pz) * dz) / len2, 0, 1);
-  const cx = px + dx * tt, cz = pz + dz * tt;
-  if (dist2(cx, cz, t.x, t.z) > R * R) return null;
+  const base = getTerrainHeight(t.x, t.z);
+  // Elliptical footprint in the tank's local frame (matches the slimmer hull, no more phantom side hits)
+  const fx = Math.sin(t.yaw), fz = Math.cos(t.yaw), rx = Math.cos(t.yaw), rz = -Math.sin(t.yaw);
+  const ox = px - t.x, oz = pz - t.z, dx = nx - px, dz = nz - pz;
+  const lx = ox * rx + oz * rz, lz = ox * fx + oz * fz;
+  const dlx = dx * rx + dz * rz, dlz = dx * fx + dz * fz;
+  const invA2 = 1 / (TANK_HALF_W * TANK_HALF_W), invB2 = 1 / (TANK_HALF_L * TANK_HALF_L);
+  const A = dlx * dlx * invA2 + dlz * dlz * invB2;
+  const B = 2 * (lx * dlx * invA2 + lz * dlz * invB2);
+  const C = lx * lx * invA2 + lz * lz * invB2 - 1;
+  let tt = null;
+  if (C <= 0) tt = 0;
+  else if (A > 1e-9) {
+    const disc = B * B - 4 * A * C;
+    if (disc >= 0) {
+      const sq = Math.sqrt(disc);
+      let r1 = (-B - sq) / (2 * A), r2 = (-B + sq) / (2 * A);
+      if (r1 > r2) { const tmp = r1; r1 = r2; r2 = tmp; }
+      if (r1 >= 0 && r1 <= 1) tt = r1; else if (r1 < 0 && r2 >= 0) tt = 0;
+    }
+  }
+  if (tt === null) return null;
   const yy = py + (ny - py) * tt;
   if (yy < base + 0.12 || yy > base + 3.35) return null;
   return tt;
@@ -2689,8 +2984,35 @@ function segmentHitsCover(px, py, pz, nx, ny, nz) {
   return hitC ? { t: bestT, c: hitC } : null;
 }
 
+function applyTankDamage(tank, dmg, b, shooter) {
+  tank.hp = Math.max(0, tank.hp - dmg);
+  if (shooter) shooter.damage += dmg;
+  const killed = tank.hp <= 0;
+  if (killed) {
+    tank.alive = false; tank.respawnTimer = RESPAWN_TIME; tank.deaths++; tank.speed = 0; tank.lastHitBy = b.owner;
+    if (shooter) shooter.frags++;
+    game.score[b.team]++;
+  }
+  return killed;
+}
+// Blast fragments: damages every enemy tank around the impact point (the direct target is handled separately).
+function applySplash(b, ix, iy, iz, excludeId, spec, sh) {
+  const radius = sh.splash || 0;
+  const base = spec.damage * sh.dmgMul * (sh.splashMul || 0);
+  if (radius <= 0 || base <= 0) return;
+  const shooter = getTankById(b.owner);
+  for (const o of game.tanks) {
+    if (!o.alive || o.team === b.team || o.id === excludeId) continue;
+    const d = Math.hypot(o.x - ix, o.z - iz);
+    if (d > radius) continue;
+    const dmg = Math.max(1, Math.round(base * (1 - 0.65 * (d / radius)) * (0.85 + Math.random() * 0.3)));
+    const killed = applyTankDamage(o, dmg, b, shooter);
+    const ey = getTerrainHeight(o.x, o.z);
+    emitEvent({ t: 'hit', kind: 'splash', sh: sh.id, targetId: o.id, shooterId: b.owner, shooterName: shooter ? shooter.name : 'Неизвестный', shooterCls: b.cls, targetCls: o.cls, targetName: o.name, team: b.team, face: 'осколки', armor: 0, angle: 0, x: o.x, y: ey + 3.15, z: o.z, cx: o.x, cy: ey + 1.15, cz: o.z, nx: 0, nz: 0, dmg, killed, eff: 0 });
+  }
+}
 function resolveTankHit(b, tank, ix, iy, iz) {
-  const spec = CLASSES[b.cls];
+  const spec = CLASSES[b.cls], sh = getShell(b.shell);
   let rx = b.px - tank.x, rz = b.pz - tank.z;
   if (rx * rx + rz * rz < 0.0004) { rx = -b.vx; rz = -b.vz; }
   const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;
@@ -2698,7 +3020,7 @@ function resolveTankHit(b, tank, ix, iy, iz) {
   const localZ = rx * fx + rz * fz, localX = rx * rxv + rz * rzv;
   let faceKey, armor, nx, nz;
   if (Math.abs(localZ) >= Math.abs(localX) * 0.82) {
-    if (localZ >= 0) { faceKey = 'front'; armor = spec.armorL || CLASSES[tank.cls].armor.front; nx = fx; nz = fz; }
+    if (localZ >= 0) { faceKey = 'front'; armor = CLASSES[tank.cls].armor.front; nx = fx; nz = fz; }
     else { faceKey = 'rear'; armor = CLASSES[tank.cls].armor.rear; nx = -fx; nz = -fz; }
   } else {
     faceKey = 'side'; armor = CLASSES[tank.cls].armor.side;
@@ -2711,10 +3033,10 @@ function resolveTankHit(b, tank, ix, iy, iz) {
   const baseY = getTerrainHeight(tank.x, tank.z);
   const shooter = getTankById(b.owner);
   const shooterName = shooter ? shooter.name : 'Неизвестный';
-  const evBase = { t: 'hit', targetId: tank.id, shooterId: b.owner, shooterName, shooterCls: b.cls, targetName: tank.name, team: b.team, face: faceRu, armor, angle: Math.round(angleDeg), x: tank.x, y: baseY + 3.15, z: tank.z, cx: ix, cy: iy, cz: iz, nx, nz };
+  const evBase = { t: 'hit', targetId: tank.id, shooterId: b.owner, shooterName, shooterCls: b.cls, targetCls: tank.cls, targetName: tank.name, team: b.team, sh: sh.id, face: faceRu, armor, angle: Math.round(angleDeg), x: tank.x, y: baseY + 3.15, z: tank.z, cx: ix, cy: iy, cz: iz, nx, nz };
 
-  // Ricochet: impact angle against the face normal > 70 degrees
-  if (angleDeg > 70 && b.ricochets < 2) {
+  // Ricochet: impact angle against the face normal above the shell's limit (APCR bites a little deeper, HE/HEAT never bounce)
+  if (!sh.noRico && angleDeg > (sh.maxRico || 70) && b.ricochets < 2) {
     b.ricochets++;
     const vn = b.vx * nx + b.vz * nz;
     b.vx -= 2 * vn * nx; b.vz -= 2 * vn * nz; b.vy = b.vy * 0.62 + 1.2;
@@ -2726,26 +3048,30 @@ function resolveTankHit(b, tank, ix, iy, iz) {
     emitEvent({ ...evBase, kind: 'ricochet', dmg: 0, killed: false, eff: Math.round(armor / Math.max(0.05, cosA)) });
     return;
   }
-  const effective = armor / Math.max(0.05, cosA);
-  if (spec.pen + 0.001 < effective) {
+  let effective = armor / Math.max(0.05, cosA);
+  if (sh.flatPen) effective = armor * (1 + (1 - cosA) * 0.1); // shaped charge barely cares about obliquity
+  const pen = spec.pen * sh.penMul;
+  if (pen + 0.001 < effective) {
     b.dead = true;
-    emitEvent({ ...evBase, kind: 'nopen', dmg: 0, killed: false, eff: Math.round(effective) });
+    if (sh.nonPenMul) {
+      // HE fuse: no penetration, but the blast and splinters still hurt the target and everyone nearby
+      let dmg = Math.max(1, Math.round(spec.damage * sh.dmgMul * sh.nonPenMul * (0.86 + Math.random() * 0.26)));
+      const killed = applyTankDamage(tank, dmg, b, shooter);
+      emitEvent({ ...evBase, kind: 'he', dmg, killed, eff: Math.round(effective) });
+      applySplash(b, ix, iy, iz, tank.id, spec, sh);
+    } else {
+      emitEvent({ ...evBase, kind: 'nopen', dmg: 0, killed: false, eff: Math.round(effective) });
+    }
     return;
   }
   // Penetration
-  let dmg = spec.damage * (0.86 + Math.random() * 0.26);
+  let dmg = spec.damage * sh.dmgMul * (0.86 + Math.random() * 0.26);
   if (b.ricochets > 0) dmg *= 0.62;
   dmg = Math.max(1, Math.round(dmg));
-  tank.hp = Math.max(0, tank.hp - dmg);
-  if (shooter) shooter.damage += dmg;
-  const killed = tank.hp <= 0;
-  if (killed) {
-    tank.alive = false; tank.respawnTimer = RESPAWN_TIME; tank.deaths++; tank.speed = 0; tank.lastHitBy = b.owner;
-    if (shooter) shooter.frags++;
-    game.score[b.team]++;
-  }
+  const killed = applyTankDamage(tank, dmg, b, shooter);
   b.dead = true;
   emitEvent({ ...evBase, kind: 'pen', dmg, killed, eff: Math.round(effective) });
+  applySplash(b, ix, iy, iz, tank.id, spec, sh);
 }
 
 function updateBullets(dt) {
@@ -2782,7 +3108,10 @@ function updateBullets(dt) {
         resolveTankHit(b, hitTank, ix, iy, iz);
       } else {
         b.dead = true;
-        emitEvent({ t: 'ground', x: ix, y: Math.max(iy, getTerrainHeight(ix, iz)), z: iz, owner: b.owner, team: b.team });
+        const sh = getShell(b.shell), gy = Math.max(iy, getTerrainHeight(ix, iz));
+        emitEvent({ t: 'ground', x: ix, y: gy, z: iz, owner: b.owner, team: b.team, sh: sh.id });
+        // HE / HEAT detonate on the ground and around cover: nearby enemy tanks catch fragments
+        if (sh.splash > 0) applySplash(b, ix, gy, iz, null, CLASSES[b.cls], sh);
       }
       continue;
     }
@@ -2808,7 +3137,7 @@ function respawnTank(t) {
   const yaw = t.team === 0 ? Math.PI : 0;
   const spec = CLASSES[t.cls];
   t.x = sp.x; t.z = sp.z; t.yaw = yaw; t.turretYaw = yaw; t.barrelPitch = 0; t.speed = 0;
-  t.hp = t.maxHp; t.alive = true; t.respawnTimer = 0; t.reload = 0; t.spread = spec.spreadMin; t.shotAge = 99;
+  t.hp = t.maxHp; t.alive = true; t.respawnTimer = 0; t.reload = 0; t.reloadTotal = spec.reload; t.spread = spec.spreadMin; t.shotAge = 99;
   t.input = defaultInput(yaw); t.lastHitBy = null;
   if (t.isBot) t.bot = makeBotBrain();
   emitEvent({ t: 'respawn', id: t.id, name: t.name, x: t.x, z: t.z, team: t.team, yaw });
@@ -2830,24 +3159,30 @@ function botThink(t, dt) {
       const d = Math.hypot(e.x - t.x, e.z - t.z);
       let score = d;
       if (e.hp < e.maxHp * 0.45) score -= 22;
-      if (e.cls === 'LT') score += 10;
+      if (CLASSES[e.cls] && CLASSES[e.cls].classId === 'LT') score += 10;
       const blocked = lineBlocked(t.x, t.z, e.x, e.z, sBase + spec.muzzleHeight, getTerrainHeight(e.x, e.z) + 1.4);
       if (blocked) score += 85;
       if (score < bestScore) { bestScore = score; best = e; }
     }
-    if (best && best.id !== brain.targetId) { brain.targetId = best.id; brain.path = null; brain.pathIdx = 0; brain.repath = 0; }
+    if (best && best.id !== brain.targetId) {
+      brain.targetId = best.id; brain.path = null; brain.pathIdx = 0; brain.repath = 0;
+      brain.shell = pickBotShell(best); // bots pick ammo for the new target: HE vs light, HEAT/APCR vs heavy
+    }
     target = best || target;
   }
-  if (!target) { inp.f = 0.45; inp.r = 0.2; return inp; }
+  if (!target) { inp.f = 0.45; inp.r = 0.2; inp.shell = 'AP'; return inp; }
+  const shellId = SHELLS[brain.shell] ? brain.shell : 'AP', sh = SHELLS[shellId];
+  inp.shell = shellId;
+  const shellSpeed = spec.shellSpeed * sh.speedMul;
   const dx = target.x - t.x, dz = target.z - t.z, dist = Math.hypot(dx, dz) || 0.001, desiredYaw = Math.atan2(dx, dz);
   const tBase = getTerrainHeight(target.x, target.z);
   const los = !lineBlocked(t.x, t.z, target.x, target.z, sBase + spec.muzzleHeight, tBase + 1.4);
-  const flight = Math.min(1.25, dist / spec.shellSpeed);
+  const flight = Math.min(1.25, dist / shellSpeed);
   const leadX = target.x + Math.sin(target.yaw) * target.speed * flight * 0.82;
   const leadZ = target.z + Math.cos(target.yaw) * target.speed * flight * 0.82;
   const ldx = leadX - t.x, ldz = leadZ - t.z, ldist = Math.hypot(ldx, ldz) || dist;
   const aimYaw0 = Math.atan2(ldx, ldz);
-  const drop = 0.5 * BULLET_GRAVITY * ldist / (spec.shellSpeed * spec.shellSpeed);
+  const drop = 0.5 * BULLET_GRAVITY * ldist / (shellSpeed * shellSpeed);
   const aimNoise = Math.sin(brain.noisePhase * 1.55 + t.slot * 2.1 + t.team * 1.3) * 0.017;
   inp.aimYaw = aimYaw0 + aimNoise;
   inp.aimPitch = clamp(Math.atan2((tBase + 1.35) - (sBase + spec.muzzleHeight), ldist) + drop, -0.13, 0.27);
@@ -2861,7 +3196,7 @@ function botThink(t, dt) {
   if (los && dist < brain.range + 12) {
     if (brain.reverseT <= 0) {
       if (dist < brain.range * 0.55) { wantMove = true; throttle = -0.72; moveYaw = desiredYaw; }
-      else if (t.reload > spec.reload * 0.45) { wantMove = true; throttle = 0.52; moveYaw = desiredYaw + brain.strafe * 0.8; }
+      else if (t.reload > spec.reload * sh.reloadMul * 0.45) { wantMove = true; throttle = 0.52; moveYaw = desiredYaw + brain.strafe * 0.8; }
       else { wantMove = false; steer = clamp(angleDelta(t.yaw, desiredYaw + brain.strafe * 0.55) * 1.35, -1, 1); }
     }
   } else if (los && dist < 120) {
@@ -2913,50 +3248,76 @@ function handleEvent(ev) {
   const ownHit = ev.targetId === localId || ev.id === localId && ev.t === 'respawn';
   switch (ev.t) {
     case 'shot': {
+      const shId = SHELLS[ev.sh] ? ev.sh : 'AP', sh = SHELLS[shId];
       const view = tankViews.get(ev.id); if (view) view.recoil = 1;
-      spawnMuzzleFlash(ev.x, ev.y, ev.z, ev.team);
+      spawnMuzzleFlash(ev.x, ev.y, ev.z, ev.team, shId);
       const dCam = Math.hypot(ev.x - camera.position.x, ev.y - camera.position.y, ev.z - camera.position.z);
       if (ev.id === localId) {
-        sound.fire(true, 1); sound.reloadClicks(CLASSES[ev.cls].reload);
-        game.shake = Math.max(game.shake, 0.28);
-        if (game.role === 'client' && game.pred) game.pred.reload = CLASSES[ev.cls].reload;
+        const reloadTime = CLASSES[ev.cls].reload * sh.reloadMul;
+        sound.fire(true, 1, shId); sound.reloadClicks(reloadTime);
+        game.shake = Math.max(game.shake, shId === 'HE' ? 0.4 : (shId === 'HEAT' ? 0.32 : 0.28));
+        if (game.role === 'client' && game.pred) { game.pred.reload = reloadTime; game.pred.reloadTotal = reloadTime; game.pred.shell = shId; }
       } else {
         const vol = clamp(1 - dCam / 185, 0, 0.78);
-        if (vol > 0.035) sound.fire(false, vol);
-        if (dCam < 26) game.shake = Math.max(game.shake, 0.16 * (1 - dCam / 26));
+        if (vol > 0.035) sound.fire(false, vol, shId);
+        if (dCam < 30) game.shake = Math.max(game.shake, (shId === 'HE' ? 0.2 : 0.16) * (1 - dCam / 30));
       }
       break;
     }
     case 'hit': {
+      const shId = SHELLS[ev.sh] ? ev.sh : 'AP', sh = SHELLS[shId];
       const dCam = Math.hypot(ev.cx - camera.position.x, ev.cy - camera.position.y, ev.cz - camera.position.z);
       const near = ownShot || ownHit || dCam < 120;
-      const showPopup = ownShot || ownHit || dCam < 55;
+      const showPopup = ownShot || ownHit || (dCam < 55 && ev.kind !== 'splash');
       const vol = (ownShot || ownHit) ? 1 : clamp(1 - dCam / 150, 0, 0.7);
       if (ev.kind === 'ricochet') {
         spawnSparks(ev.cx, ev.cy, ev.cz, ev.nx, ev.nz, 'ricochet', ev.shooterCls);
         if (near) sound.ricochet(vol);
-        if (showPopup) spawnPopup(ev.x, ev.y, ev.z, 'РИКОШЕТ!', 'ricochet', ownShot ? `ваш снаряд · ${ev.angle}°` : '');
+        if (showPopup) spawnPopup(ev.x, ev.y, ev.z, 'РИКОШЕТ!', 'ricochet', ownShot ? `${sh.label} · ваш снаряд · ${ev.angle}°` : '');
       } else if (ev.kind === 'nopen') {
         spawnSparks(ev.cx, ev.cy, ev.cz, ev.nx, ev.nz, 'nopen', ev.shooterCls);
         if (near) sound.clank(vol);
-        if (showPopup) spawnPopup(ev.x, ev.y, ev.z, 'НЕ ПРОБИЛ!', 'nopen', ownShot ? `${ev.face} · ${ev.eff} мм` : (ownHit ? `${ev.shooterName}: ${ev.eff} мм` : ''));
+        if (showPopup) spawnPopup(ev.x, ev.y, ev.z, 'НЕ ПРОБИЛ!', 'nopen', ownShot ? `${sh.label} · ${ev.face} · ${ev.eff} мм` : (ownHit ? `${ev.shooterName}: ${ev.eff} мм` : ''));
+      } else if (ev.kind === 'he') {
+        // HE hit that failed to penetrate: full explosion and blast damage instead of a bounce
+        spawnExplosion(ev.cx, ev.cy, ev.cz, ev.targetCls || 'ST');
+        if (vol > 0.03) sound.explosion(vol);
+        if (showPopup) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, ev.killed ? 'crit' : 'he', ownShot ? (ev.killed ? 'ФУГАС · УНИЧТОЖЕН' : `ФУГАС · ${ev.face}`) : (ownHit ? `${ev.shooterName} · фугас` : 'фугас'));
+      } else if (ev.kind === 'splash') {
+        // secondary fragment hit from a nearby blast
+        spawnParticle(ev.cx, ev.cy, ev.cz, 0, 1.4, 0, 0.32, 2.1, 0xffb06a, { additive: true, gravity: 2, grow: 1.2, opacity: 0.8 });
+        for (let q = 0; q < 4; q++) {
+          const a = Math.random() * TAU, sp = 1.5 + Math.random() * 2.5;
+          spawnParticle(ev.cx, ev.cy, ev.cz, Math.cos(a) * sp, 1.4 + Math.random() * 1.8, Math.sin(a) * sp, 0.48 + Math.random() * 0.36, 0.75 + Math.random() * 0.6, q % 2 ? 0x5a5145 : 0x3a342b, { additive: false, gravity: 2.0, grow: 1.6, opacity: 0.4 });
+        }
+        if (vol > 0.03) sound.hitThump(vol * 0.75);
+        if (showPopup && ownShot) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, 'he', ev.killed ? 'ОСКОЛКИ · УНИЧТОЖЕН' : 'ОСКОЛКИ');
+        else if (ownHit) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, 'he', ev.killed ? 'ОСКОЛКИ' : 'ОСКОЛКИ · ' + ev.shooterName);
       } else {
+        // penetration
         spawnSparks(ev.cx, ev.cy, ev.cz, ev.nx, ev.nz, 'pen', ev.shooterCls);
         if (ev.killed) {
           spawnExplosion(ev.cx, ev.cy + 0.4, ev.cz, ev.targetCls || 'ST');
           if (vol > 0.03) sound.explosion(vol);
           if (showPopup) spawnPopup(ev.x, ev.y + 1.0, ev.z, '−' + ev.dmg, 'crit', 'УНИЧТОЖЕН');
+        } else if (shId === 'HEAT') {
+          // shaped-charge jet: compact internal blast
+          spawnExplosion(ev.cx, ev.cy, ev.cz, ev.targetCls || 'ST');
+          if (vol > 0.03) { sound.hitThump(vol); sound.explosion(vol * 0.5); }
+          if (showPopup) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, 'pen', ownShot ? `${sh.label} · ${ev.face} · ${ev.eff} мм` : (ownHit ? `${ev.shooterName} · ${sh.label} · ${ev.eff} мм` : ''));
         } else {
           if (vol > 0.03) sound.hitThump(vol);
-          if (showPopup) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, 'pen', ownShot ? `${ev.face} · ${ev.eff} мм` : (ownHit ? `${ev.shooterName} · ${ev.eff} мм` : ''));
+          if (showPopup) spawnPopup(ev.x, ev.y, ev.z, '−' + ev.dmg, 'pen', ownShot ? `${sh.label} · ${ev.face} · ${ev.eff} мм` : (ownHit ? `${ev.shooterName} · ${sh.label} · ${ev.eff} мм` : ''));
         }
       }
       if (ownHit) { game.shake = Math.max(game.shake, ev.killed ? 0.95 : 0.58); game.hurtFlash = 1; }
       if (ownShot) game.shake = Math.max(game.shake, ev.killed ? 0.34 : 0.13);
       if (ev.killed) {
         const good = ev.team === game.localTeam;
-        addFeed(`<b>${escapeHtml(ev.shooterName)}</b> уничтожил <b>${escapeHtml(ev.targetName)}</b>`, good ? 'good' : 'bad');
+        addFeed(`<b>${escapeHtml(ev.shooterName)}</b> уничтожил <b>${escapeHtml(ev.targetName)}</b>${ev.kind === 'splash' ? ' осколками' : (shId === 'HE' ? ' фугасом' : '')}`, good ? 'good' : 'bad');
       } else if (ownHit && ev.kind === 'pen') addFeed(`Вас пробил <b>${escapeHtml(ev.shooterName)}</b>: −${ev.dmg} (${ev.face})`, 'bad');
+      else if (ownHit && ev.kind === 'he') addFeed(`Вас накрыло <b>фугасом</b> (${escapeHtml(ev.shooterName)}): −${ev.dmg}`, 'bad');
+      else if (ownHit && ev.kind === 'splash') addFeed(`<b>Осколки</b> ${escapeHtml(ev.shooterName)}: −${ev.dmg}`, 'warn');
       else if (ownShot && ev.kind === 'nopen') addFeed(`<b>Не пробили</b> ${escapeHtml(ev.targetName)}: ${ev.face}, ${ev.eff} мм`, 'warn');
       else if (ownHit && ev.kind === 'ricochet') addFeed(`<b>Рикошет!</b> Снаряд ${escapeHtml(ev.shooterName)} отскочил от вашей брони`, 'good');
       break;
@@ -2970,7 +3331,19 @@ function handleEvent(ev) {
       }
       break;
     }
-    case 'ground': spawnGroundImpact(ev.x, ev.y, ev.z); break;
+    case 'ground': {
+      const shId = SHELLS[ev.sh] ? ev.sh : 'AP';
+      spawnGroundImpact(ev.x, ev.y, ev.z, shId);
+      const dCam = Math.hypot(ev.x - camera.position.x, ev.y - camera.position.y, ev.z - camera.position.z);
+      const ownG = ev.owner === localId;
+      const vol = ownG ? 1 : clamp(1 - dCam / 170, 0, 0.72);
+      if (shId === 'HE' && vol > 0.03) sound.explosion(vol);
+      else if (shId === 'HEAT' && vol > 0.03) sound.explosion(vol * 0.55);
+      else if (shId === 'APCR' && vol > 0.05) sound.clank(vol * 0.35);
+      if (ev.owner !== localId && dCam < 38) game.shake = Math.max(game.shake, (shId === 'HE' ? 0.5 : 0.22) * (1 - dCam / 38));
+      if (ev.owner === localId && shId === 'HE') game.shake = Math.max(game.shake, 0.3);
+      break;
+    }
     case 'notice': addFeed(escapeHtml(ev.text), ev.kind || 'warn'); break;
   }
 }
@@ -2987,9 +3360,10 @@ function hostTick(dt) {
       continue;
     }
     let inp;
-    if (t.id === game.localId) inp = { f: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), r: (keys.a ? 1 : 0) - (keys.d ? 1 : 0), aimYaw: game.camAimYaw, aimPitch: game.camAimPitch, fire: fireQueued };
+    if (t.id === game.localId) inp = { f: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), r: (keys.a ? 1 : 0) - (keys.d ? 1 : 0), aimYaw: game.camAimYaw, aimPitch: game.camAimPitch, fire: fireQueued, shell: game.shell };
     else if (t.isBot) inp = botThink(t, dt);
     else inp = t.input || defaultInput(t.yaw);
+    if (SHELLS[inp.shell]) t.shell = inp.shell;
     stepTankMotion(t, inp, dt);
     if (inp.fire) fireTank(t);
     if (t.input && t.input.fire) t.input.fire = false;
@@ -3042,7 +3416,7 @@ function startHostSimulation(fromGesture) {
   game.myName = sanitizeName(game.myName, 'Боец');
   buildTanksForRound();
   const local = getLocalTank();
-  if (local) { game.localTeam = local.team; game.localId = local.id; }
+  if (local) { game.localTeam = local.team; game.localId = local.id; local.shell = getShell(game.shell).id; }
   game.camAimYaw = local ? local.yaw : Math.PI; game.camAimPitch = 0.02; game.sniper = false;
   keys.w = keys.s = keys.a = keys.d = false; fireQueued = false;
   clearTankViews();
@@ -3152,7 +3526,7 @@ function ensureTankView(id, cls, team, name, isBot, isOwn) {
   return v;
 }
 
-function cloneState(s) { return { id: s.id, cls: s.cls, team: s.team, name: s.name, bot: s.bot, x: s.x, z: s.z, yaw: s.yaw, turretYaw: s.turretYaw, barrelPitch: s.barrelPitch, hp: s.hp, maxHp: CLASSES[s.cls].hp, alive: !!s.alive, reload: s.reload, spread: s.spread, damage: s.damage, frags: s.frags, ricochets: s.ricochets, shotAge: s.shotAge, isBot: !!s.bot }; }
+function cloneState(s) { return { id: s.id, cls: s.cls, team: s.team, name: s.name, bot: s.bot, x: s.x, z: s.z, yaw: s.yaw, turretYaw: s.turretYaw, barrelPitch: s.barrelPitch, hp: s.hp, maxHp: CLASSES[s.cls].hp, alive: !!s.alive, reload: s.reload, reloadTotal: s.reloadTotal || CLASSES[s.cls].reload, shell: s.shell || 'AP', spread: s.spread, damage: s.damage, frags: s.frags, ricochets: s.ricochets, shotAge: s.shotAge, isBot: !!s.bot }; }
 function ensureTankViewsFromSnapshot(tanks) {
   const seen = new Set();
   const now = performance.now();
@@ -3175,7 +3549,7 @@ function ownStatsSource() {
   const t = getLocalTank(); return t ? { pred: t, auth: t, live: t } : null;
 }
 
-function clonePrediction(st) { return { id: st.id, cls: st.cls, team: st.team, name: st.name, isBot: false, x: st.x, z: st.z, yaw: st.yaw, speed: 0, turretYaw: st.turretYaw, barrelPitch: st.barrelPitch, hp: st.hp, maxHp: CLASSES[st.cls].hp, reload: st.reload, alive: true, spread: CLASSES[st.cls].spreadMin, damage: st.damage || 0, frags: st.frags || 0, ricochets: st.ricochets || 0, shotAge: st.shotAge || 99, input: st.input || defaultInput(st.yaw), bot: null, lastHitBy: null }; }
+function clonePrediction(st) { return { id: st.id, cls: st.cls, team: st.team, name: st.name, isBot: false, x: st.x, z: st.z, yaw: st.yaw, speed: 0, turretYaw: st.turretYaw, barrelPitch: st.barrelPitch, hp: st.hp, maxHp: CLASSES[st.cls].hp, reload: st.reload, reloadTotal: st.reloadTotal || CLASSES[st.cls].reload, shell: st.shell || 'AP', alive: true, spread: CLASSES[st.cls].spreadMin, damage: st.damage || 0, frags: st.frags || 0, ricochets: st.ricochets || 0, shotAge: st.shotAge || 99, input: st.input || defaultInput(st.yaw), bot: null, lastHitBy: null }; }
 function syncOwnPredictionFromSnapshot(st) {
   if (!st) return;
   game.ownAuth = st;
@@ -3192,6 +3566,7 @@ function syncOwnPredictionFromSnapshot(st) {
     game.pred.yaw = lerpAngle(game.pred.yaw, st.yaw, 0.22);
   }
   game.pred.hp = st.hp; game.pred.alive = !!st.alive; game.pred.maxHp = CLASSES[st.cls].hp; game.pred.cls = st.cls; game.pred.name = st.name; game.pred.team = st.team;
+  game.pred.reloadTotal = st.reloadTotal || game.pred.reloadTotal || CLASSES[st.cls].reload;
   if (!st.alive) game.pred.speed = 0;
 }
 function updateOwnPredictionFrame(dt) {
@@ -3264,10 +3639,21 @@ function spawnParticle(x, y, z, vx, vy, vz, life, size, color, opts) {
   p.vx = vx; p.vy = vy; p.vz = vz; p.life = p.ttl = life; p.size = size; p.gravity = (opts && opts.gravity !== undefined) ? opts.gravity : 0; p.grow = (opts && opts.grow !== undefined) ? opts.grow : 0.8; p.drag = (opts && opts.drag !== undefined) ? opts.drag : 0.985; p.baseOpacity = p.material.opacity;
   particles.push(p);
 }
-function spawnMuzzleFlash(x, y, z, team) {
-  spawnParticle(x, y, z, 0, 0.6, 0, 0.07, 1.55, 0xffce7a, { additive: true, gravity: 0, grow: 0.3 });
-  const cols = [0xffdd9a, 0xffb45c, 0xffe8b0];
-  for (let i = 0; i < 4; i++) { const a = Math.random() * TAU, s = 2.5 + Math.random() * 6; spawnParticle(x, y, z, Math.cos(a) * s * 0.55, (Math.random() - 0.5) * 1.2 + 1.1, Math.sin(a) * s * 0.55, 0.1 + Math.random() * 0.1, 0.28 + Math.random() * 0.28, cols[Math.floor(Math.random() * 3)], { additive: true, gravity: 10, grow: 1.4 }); }
+function spawnMuzzleFlash(x, y, z, team, shellId) {
+  const shId = SHELLS[shellId] ? shellId : 'AP';
+  const size = shId === 'HE' ? 2.15 : (shId === 'APCR' ? 1.15 : (shId === 'HEAT' ? 1.75 : 1.55));
+  const cols = shId === 'APCR' ? [0xe6f4ff, 0xbfe0ff, 0xffffff] : ((shId === 'HE' || shId === 'HEAT') ? [0xffe0a0, 0xff9a4a, 0xff6a2a] : [0xffdd9a, 0xffb45c, 0xffe8b0]);
+  spawnParticle(x, y, z, 0, 0.6, 0, 0.07, size, cols[0], { additive: true, gravity: 0, grow: 0.3 });
+  const n = shId === 'HE' ? 7 : (shId === 'APCR' ? 3 : 4);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * TAU, s = 2.5 + Math.random() * (shId === 'HE' ? 8 : 6);
+    spawnParticle(x, y, z, Math.cos(a) * s * 0.55, (Math.random() - 0.5) * 1.2 + 1.1, Math.sin(a) * s * 0.55, 0.1 + Math.random() * 0.1, 0.28 + Math.random() * 0.28, cols[Math.floor(Math.random() * cols.length)], { additive: true, gravity: 10, grow: 1.4 });
+  }
+  // HE and HEAT throw a cloud of propellant smoke in front of the muzzle
+  if (shId === 'HE' || shId === 'HEAT') {
+    const puffs = shId === 'HE' ? 5 : 3;
+    for (let i = 0; i < puffs; i++) spawnParticle(x, y, z, (Math.random() - 0.5) * 1.6, 0.5 + Math.random() * 0.7, (Math.random() - 0.5) * 1.6, 0.55 + Math.random() * 0.4, 0.7 + Math.random() * 0.5, 0x8b8172, { additive: false, gravity: -0.6, grow: 2.2, opacity: 0.34, drag: 0.94 });
+  }
 }
 function spawnSparks(x, y, z, nx, nz, kind, cls) {
   const isRico = kind === 'ricochet', isNoPen = kind === 'nopen';
@@ -3295,7 +3681,35 @@ function spawnExplosion(x, y, z, cls) {
     spawnParticle(x + Math.cos(a) * 0.5, y + 0.8, z + Math.sin(a) * 0.5, Math.cos(a) * sp, 2.8 + Math.random() * 3.4, Math.sin(a) * sp, 1.15 + Math.random() * 0.75, 1.0 + Math.random() * 1.3, i % 2 ? 0x2c2a26 : 0x4a4438, { additive: false, gravity: -1.4, grow: 2.5, opacity: 0.42, drag: 0.965 });
   }
 }
-function spawnGroundImpact(x, y, z) {
+function spawnGroundImpact(x, y, z, shellId) {
+  const shId = SHELLS[shellId] ? shellId : 'AP';
+  if (shId === 'HE') {
+    spawnExplosion(x, y + 0.25, z, 'HE');
+    // heavy dirt plume kicked up by the blast
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * TAU, sp = 2.2 + Math.random() * 6;
+      spawnParticle(x + Math.cos(a) * 0.8, y + 0.4, z + Math.sin(a) * 0.8, Math.cos(a) * sp * 0.75, 3.4 + Math.random() * 5.2, Math.sin(a) * sp * 0.75, 0.8 + Math.random() * 0.7, 0.85 + Math.random() * 0.8, i % 2 ? 0x5c5242 : 0x3b352b, { additive: false, gravity: 6.5, grow: 1.9, opacity: 0.45, drag: 0.97 });
+    }
+    return;
+  }
+  if (shId === 'HEAT') {
+    spawnExplosion(x, y + 0.2, z, 'HEAT');
+    for (let i = 0; i < 6; i++) {
+      const a = Math.random() * TAU, sp = 1.6 + Math.random() * 3;
+      spawnParticle(x, y + 0.3, z, Math.cos(a) * sp, 2 + Math.random() * 2.6, Math.sin(a) * sp, 0.55 + Math.random() * 0.4, 0.65 + Math.random() * 0.5, 0x4a4236, { additive: false, gravity: 5, grow: 1.7, opacity: 0.4 });
+    }
+    return;
+  }
+  if (shId === 'APCR') {
+    // small, bright, flat splash of sparks from the tungsten dart
+    spawnParticle(x, y + 0.2, z, 0, 0.4, 0, 0.1, 0.9, 0xcfe8ff, { additive: true, gravity: 0, grow: 0.9, opacity: 0.85 });
+    for (let i = 0; i < 5; i++) {
+      const a = Math.random() * TAU, sp = 2.2 + Math.random() * 3.4;
+      spawnParticle(x, y + 0.3, z, Math.cos(a) * sp, 2.2 + Math.random() * 3.0, Math.sin(a) * sp, 0.28 + Math.random() * 0.28, 0.2 + Math.random() * 0.25, 0xd8ecff, { additive: true, gravity: 16, grow: 0.6, drag: 0.96 });
+    }
+    return;
+  }
+  // AP: dry dirt kick
   spawnParticle(x, y + 0.25, z, 0, 0.4, 0, 0.12, 1.3, 0xd8d1bc, { additive: true, gravity: 0, grow: 0.9, opacity: 0.85 });
   for (let i = 0; i < 7; i++) {
     const a = Math.random() * TAU, sp = 1.4 + Math.random() * 2.6;
@@ -3475,9 +3889,18 @@ function drawTankStatus() {
 // ---------------------------------------------------------------------
 const bulletViews = new Map();
 const tracerGeo = (() => { const g = new THREE.CapsuleGeometry(0.075, 2.4, 3, 6); g.rotateX(Math.PI / 2); return g; })();
-const tracerMat = [new THREE.MeshBasicMaterial({ color: 0xffe19a, toneMapped: false }), new THREE.MeshBasicMaterial({ color: 0xffb168, toneMapped: false })];
-const tracerGlowMat = new THREE.SpriteMaterial({ map: textures.glow, color: 0xffd48a, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
-for (const m of tracerMat) m.fog = false;
+// Tracer look depends on ammunition: AP golden, APCR thin icy-blue dart, HEAT orange bolt, HE heavy red-orange ball.
+const tracerStyles = {};
+function getTracerStyle(shellId, team) {
+  const sh = getShell(shellId), key = sh.id + '_' + (team === 1 ? 1 : 0);
+  if (!tracerStyles[key]) {
+    const coreCol = sh.id === 'AP' ? (team === 1 ? 0xffb168 : 0xffe19a) : sh.trace;
+    const core = new THREE.MeshBasicMaterial({ color: coreCol, toneMapped: false }); core.fog = false;
+    const glow = new THREE.SpriteMaterial({ map: textures.glow, color: sh.glow, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
+    tracerStyles[key] = { core, glow, scale: sh.id === 'APCR' ? 0.72 : (sh.id === 'HE' ? 1.2 : (sh.id === 'HEAT' ? 0.95 : 1)) };
+  }
+  return tracerStyles[key];
+}
 function clearBulletViews() { for (const v of bulletViews.values()) scene.remove(v.group); bulletViews.clear(); }
 function updateBulletViews(dt) {
   const client = game.role === 'client';
@@ -3487,9 +3910,11 @@ function updateBulletViews(dt) {
     seen.add(b.id);
     let v = bulletViews.get(b.id);
     if (!v) {
+      const style = getTracerStyle(b.shell, b.team);
       const group = new THREE.Group();
-      const core = new THREE.Mesh(tracerGeo, tracerMat[b.team === 1 ? 1 : 0]); core.frustumCulled = false; group.add(core);
-      const glow = new THREE.Sprite(tracerGlowMat); glow.scale.set(1.25, 1.25, 1); group.add(glow);
+      const core = new THREE.Mesh(tracerGeo, style.core); core.frustumCulled = false; group.add(core);
+      const glow = new THREE.Sprite(style.glow); glow.scale.set(1.25 * style.scale, 1.25 * style.scale, 1); group.add(glow);
+      group.scale.setScalar(style.scale);
       group.position.set(b.x, b.y, b.z); scene.add(group);
       v = { group, x: b.x, y: b.y, z: b.z, tx: b.x, ty: b.y, tz: b.z, vx: b.vx || 0, vy: b.vy || 0, vz: b.vz || 0 }; bulletViews.set(b.id, v);
     }
@@ -3503,7 +3928,7 @@ function updateBulletViews(dt) {
 
 function worldTankList() { return game.role === 'client' ? (game.lastSnap ? game.lastSnap.tanks : []) : game.tanks; }
 function getLocalRenderTank() { if (game.role === 'client') return game.pred || game.ownAuth || null; return getLocalTank(); }
-function ownerInput() { return { f: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), r: (keys.a ? 1 : 0) - (keys.d ? 1 : 0), aimYaw: game.camAimYaw, aimPitch: game.camAimPitch, fire: false }; }
+function ownerInput() { return { f: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), r: (keys.a ? 1 : 0) - (keys.d ? 1 : 0), aimYaw: game.camAimYaw, aimPitch: game.camAimPitch, fire: false, shell: game.shell }; }
 
 function updateShowcaseCamera(dt) {
   // Slow breathing camera: izba on the left, road in the middle, steam plumes on the horizon, low sun on the right.
@@ -3635,7 +4060,7 @@ function updateHud(dt) {
   // own tank stats
   if (ownLive) {
     const spec = CLASSES[ownLive.cls];
-    ui.tpName.textContent = ownLive.name || game.myName; ui.tpClass.textContent = spec.label; ui.tpTeam.textContent = TEAM_NAMES[ownLive.team];
+    ui.tpName.textContent = ownLive.name || game.myName; ui.tpClass.textContent = spec.name; ui.tpTeam.textContent = TEAM_NAMES[ownLive.team];
     const hp = Math.max(0, ownLive.hp), pct = clamp(hp / ownLive.maxHp, 0, 1);
     ui.hpFill.style.width = (pct * 100).toFixed(1) + '%';
     ui.hpFill.style.background = pct > 0.6 ? 'var(--green)' : (pct > 0.3 ? 'var(--amber)' : 'var(--red)');
@@ -3644,13 +4069,18 @@ function updateHud(dt) {
       const left = isClient ? Math.max(0, ownLive.respawnTimer || 0) : Math.max(0, (getLocalTank() || {}).respawnTimer || 0);
       ui.deathBanner.classList.remove('hidden'); ui.deathSub.textContent = 'Возрождение через ' + fmtSeconds(left) + ' с';
     } else ui.deathBanner.classList.add('hidden');
-    // reload
-    const reload = ownRender && ownRender.alive ? ownRender.reload : (ownLive.alive ? ownLive.reload : 0);
+    // reload + ammunition readout
+    const myShellId = getShell(isClient ? game.shell : (((getLocalTank() || {}).shell) || game.shell)).id;
+    const myShell = SHELLS[myShellId];
+    if (ui.shellInfo) ui.shellInfo.textContent = `${myShell.label} · пробитие ${Math.round(spec.pen * myShell.penMul)} мм · урон ${Math.round(spec.damage * myShell.dmgMul)}`;
+    syncShellBar(myShellId);
+    const reload = ownRender && ownRender.alive ? (ownRender.reload || 0) : (ownLive.alive ? (ownLive.reload || 0) : 0);
+    const reloadTotal = Math.max(0.3, (ownLive && ownLive.reloadTotal) || spec.reload * myShell.reloadMul);
     const ready = reload <= 0.001;
     ui.reloadPanel.classList.toggle('ready', ready);
     if (!ownLive.alive) { ui.reloadFill.style.width = '0%'; ui.reloadText.textContent = 'ТАНК УНИЧТОЖЕН'; }
     else if (ready) { ui.reloadFill.style.width = '100%'; ui.reloadText.textContent = 'ОРУДИЕ ГОТОВО'; }
-    else { const frac = clamp(1 - reload / spec.reload, 0, 1); ui.reloadFill.style.width = (frac * 100).toFixed(1) + '%'; ui.reloadText.textContent = 'ЗАРЯДКА ' + fmtSeconds(reload) + ' с'; }
+    else { const frac = clamp(1 - reload / reloadTotal, 0, 1); ui.reloadFill.style.width = (frac * 100).toFixed(1) + '%'; ui.reloadText.textContent = 'ЗАРЯДКА ' + fmtSeconds(reload) + ' с'; }
   } else if (isClient && !snap) {
     ui.reloadText.textContent = 'СИНХРОНИЗАЦИЯ…';
   }
@@ -3861,10 +4291,10 @@ function buildSnapshot() {
   const tk = game.tanks.map(t => ({
     i: t.id, c: t.cls, tm: t.team, nm: t.name, x: Math.round(t.x * 100) / 100, z: Math.round(t.z * 100) / 100,
     yw: Math.round(t.yaw * 1000) / 1000, ty: Math.round(t.turretYaw * 1000) / 1000, bp: Math.round(t.barrelPitch * 1000) / 1000,
-    hp: Math.max(0, Math.ceil(t.hp)), rl: Math.round(t.reload * 100) / 100, al: t.alive ? 1 : 0, rs: Math.round(Math.max(0, t.respawnTimer) * 10) / 10,
-    sp: Math.round(t.spread * 10000) / 10000, dm: Math.round(t.damage), fr: t.frags, rc: t.ricochets, sa: Math.round(Math.min(99, t.shotAge) * 10) / 10, bo: t.isBot ? 1 : 0
+    hp: Math.max(0, Math.ceil(t.hp)), rl: Math.round(t.reload * 100) / 100, rt: Math.round((t.reloadTotal || CLASSES[t.cls].reload) * 100) / 100, al: t.alive ? 1 : 0, rs: Math.round(Math.max(0, t.respawnTimer) * 10) / 10,
+    sp: Math.round(t.spread * 10000) / 10000, sh: t.shell || 'AP', dm: Math.round(t.damage), fr: t.frags, rc: t.ricochets, sa: Math.round(Math.min(99, t.shotAge) * 10) / 10, bo: t.isBot ? 1 : 0
   }));
-  const bl = game.bullets.map(b => ({ i: b.id, x: Math.round(b.x * 100) / 100, y: Math.round(b.y * 100) / 100, z: Math.round(b.z * 100) / 100, vx: Math.round(b.vx), vy: Math.round(b.vy), vz: Math.round(b.vz), tm: b.team }));
+  const bl = game.bullets.map(b => ({ i: b.id, x: Math.round(b.x * 100) / 100, y: Math.round(b.y * 100) / 100, z: Math.round(b.z * 100) / 100, vx: Math.round(b.vx), vy: Math.round(b.vy), vz: Math.round(b.vz), tm: b.team, sh: b.shell || 'AP' }));
   return { t: 'snap', ts: Date.now(), tl: Math.max(0, Math.round(game.roundTimeLeft * 100) / 100), sc: [game.score[0], game.score[1]], win: game.winner, ph: game.state === 'ended' ? 'ended' : 'playing', tk, bl, ev: game.events };
 }
 function broadcastSnapshot() {
@@ -3878,7 +4308,7 @@ function sendClientInput() {
   if (game.role !== 'client' || !net.conn || !net.conn.open) { fireQueued = false; return; }
   const msg = {
     t: 'in', f: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), r: (keys.a ? 1 : 0) - (keys.d ? 1 : 0),
-    ay: Math.round(game.camAimYaw * 1000) / 1000, ap: Math.round(game.camAimPitch * 1000) / 1000, fire: fireQueued
+    ay: Math.round(game.camAimYaw * 1000) / 1000, ap: Math.round(game.camAimPitch * 1000) / 1000, fire: fireQueued, sh: getShell(game.shell).id
   };
   fireQueued = false;
   try { net.conn.send(msg); } catch (e) {}
@@ -3922,7 +4352,7 @@ function handleHostData(conn, data) {
     let team = counts[0] <= counts[1] ? 0 : 1;
     if (counts[team] >= MAX_TEAM) team = 1 - team;
     if (counts[team] >= MAX_TEAM) { rejectConnection(conn, 'Комната заполнена: максимум 4×4.'); return; }
-    const name = sanitizeName(data.name, 'Игрок'); const cls = CLASSES[data.cls] ? data.cls : 'ST';
+    const name = sanitizeName(data.name, 'Игрок'); const cls = CLASSES[data.cls] ? data.cls : DEFAULT_CLASS;
     const id = 'p' + (++game.nextPid);
     game.lobby.push({ id, name, cls, team, host: false });
     rec.playerId = id; rec.name = name;
@@ -3935,7 +4365,7 @@ function handleHostData(conn, data) {
     if (game.state !== 'playing' || !rec.playerId) return;
     const t = getTankById(rec.playerId); if (!t || t.isBot) return;
     const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
-    t.input = { f: clamp(num(data.f, 0), -1, 1), r: clamp(num(data.r, 0), -1, 1), aimYaw: num(data.ay, t.turretYaw), aimPitch: num(data.ap, 0), fire: !!data.fire };
+    t.input = { f: clamp(num(data.f, 0), -1, 1), r: clamp(num(data.r, 0), -1, 1), aimYaw: num(data.ay, t.turretYaw), aimPitch: num(data.ap, 0), fire: !!data.fire, shell: SHELLS[data.sh] ? data.sh : ((t.input && t.input.shell) || t.shell || 'AP') };
     return;
   }
   if (data.t === 'leave') { try { conn.close(); } catch (e) {} handleConnClosed(conn); }
@@ -4152,8 +4582,8 @@ function onClientDisconnected(reason) {
 function onClientSnapshot(snap) {
   if (game.role !== 'client' || game.connectionLost || !snap) return;
   game.lastSnapAt = performance.now();
-  const tanks = (snap.tk || []).map(o => ({ id: o.i, cls: o.c, team: o.tm, name: o.nm, bot: !!o.bo, x: o.x, z: o.z, yaw: o.yw, turretYaw: o.ty, barrelPitch: o.bp, hp: o.hp, maxHp: CLASSES[o.c].hp, reload: o.rl, alive: !!o.al, respawnTimer: o.rs || 0, spread: o.sp, damage: o.dm || 0, frags: o.fr || 0, ricochets: o.rc || 0, shotAge: o.sa, isBot: !!o.bo }));
-  const bullets = (snap.bl || []).map(o => ({ id: o.i, x: o.x, y: o.y, z: o.z, vx: o.vx, vy: o.vy, vz: o.vz, team: o.tm }));
+  const tanks = (snap.tk || []).map(o => ({ id: o.i, cls: o.c, team: o.tm, name: o.nm, bot: !!o.bo, x: o.x, z: o.z, yaw: o.yw, turretYaw: o.ty, barrelPitch: o.bp, hp: o.hp, maxHp: CLASSES[o.c].hp, reload: o.rl, reloadTotal: o.rt || CLASSES[o.c].reload, shell: SHELLS[o.sh] ? o.sh : 'AP', alive: !!o.al, respawnTimer: o.rs || 0, spread: o.sp, damage: o.dm || 0, frags: o.fr || 0, ricochets: o.rc || 0, shotAge: o.sa, isBot: !!o.bo }));
+  const bullets = (snap.bl || []).map(o => ({ id: o.i, x: o.x, y: o.y, z: o.z, vx: o.vx, vy: o.vy, vz: o.vz, team: o.tm, shell: SHELLS[o.sh] ? o.sh : 'AP' }));
   game.lastSnap = { ts: snap.ts, timeLeft: snap.tl, score: snap.sc || [0, 0], winner: snap.win, phase: snap.ph, tanks, bullets };
   game.roundTimeLeft = snap.tl; game.score = snap.sc ? [snap.sc[0], snap.sc[1]] : [0, 0]; game.winner = snap.win;
   if (game.state === 'playing' || game.state === 'ended') ensureTankViewsFromSnapshot(tanks);
@@ -4169,7 +4599,7 @@ function onClientStart() {
   clearTankViews(); clearBulletViews(); clearPopups(); clearFeed(); hidePause();
   ui.menu.classList.add('hidden'); ui.resultOverlay.classList.add('hidden'); ui.hud.classList.remove('hidden'); ui.pauseOverlay.classList.add('hidden');
   ui.fx.classList.remove('sniper', 'hurt'); ui.scopeRange.classList.add('hidden'); showcase.group && (showcase.group.visible = false);
-  ui.roomBadge.textContent = game.roomCode || '------'; ui.tpName.textContent = game.myName; updateClassBrief(); ui.tpClass.textContent = CLASSES[game.myClass].label; ui.tpTeam.textContent = TEAM_NAMES[game.localTeam];
+  ui.roomBadge.textContent = game.roomCode || '------'; ui.tpName.textContent = game.myName; updateClassBrief(); ui.tpClass.textContent = (CLASSES[game.myClass] || CLASSES[DEFAULT_CLASS]).name; ui.tpTeam.textContent = TEAM_NAMES[game.localTeam];
   ui.timer.classList.remove('low'); updateCopyButtonState();
   if (isClient) showPauseOverlay(true);
 }
@@ -4216,8 +4646,7 @@ function leaveToMenu() {
   ui.resultOverlay.classList.add('hidden'); ui.hud.classList.add('hidden'); ui.fx.classList.remove('sniper', 'hurt'); ui.scopeRange.classList.add('hidden');
   ui.menu.classList.remove('hidden'); ui.menuMain.classList.remove('hidden'); ui.lobbyBox.classList.add('hidden'); showcase.group && (showcase.group.visible = true);
   clearRoomUrl(); setMenuBusy(false); setMenuStatus(''); ui.inviteNote.classList.add('hidden');
-  ui.callsign.value = game.myName || 'Стрелок'; selectedClass = CLASSES[game.myClass] ? game.myClass : 'ST'; syncSelectedClassUI();
-  document.querySelectorAll('.class-card').forEach(c => { const inp = c.querySelector('input'); if (inp) inp.checked = c.dataset.cls === selectedClass; });
+  ui.callsign.value = game.myName || 'Стрелок'; selectedClass = CLASSES[game.myClass] ? game.myClass : DEFAULT_CLASS; syncSelectedClassUI();
   ui.fillBotsToggle.checked = true; ui.fillBotsToggle.disabled = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
@@ -4319,6 +4748,26 @@ function showResults(result, isHost) {
 //  INPUT / BINDINGS / INIT
 // ---------------------------------------------------------------------
 function keysReset() { keys.w = keys.s = keys.a = keys.d = keys.al = keys.ar = keys.au = keys.ad = false; }
+function syncShellBar(activeId) {
+  if (!ui.shellBar) return;
+  for (const btn of ui.shellBar.children) btn.classList.toggle('active', btn.dataset.shell === activeId);
+}
+function selectShell(id) {
+  if (!SHELLS[id] || game.state !== 'playing' || game.connectionLost) return false;
+  if (game.shell === id) return true;
+  game.shell = id;
+  if (game.role !== 'client') { const t = getLocalTank(); if (t) t.shell = id; }
+  else { if (game.pred) game.pred.shell = id; sendClientInput(); }
+  syncShellBar(id); sound.uiTap();
+  const sh = SHELLS[id];
+  ui.modeHint.innerHTML = (game.sniper ? 'Снайперский прицел · <b>22°</b> · <b>Shift / ПКМ</b> — выйти' : 'Третий вид · <b>Shift / ПКМ</b> — прицел') + ' · <b>Q/E</b> — снаряд';
+  addFeed(`Снаряд: <b>${sh.label}</b> · ${sh.name}`, 'warn');
+  return true;
+}
+function cycleShell(dir) {
+  const idx = SHELL_IDS.indexOf(getShell(game.shell).id);
+  return selectShell(SHELL_IDS[(idx + (dir >= 0 ? 1 : -1) + SHELL_IDS.length) % SHELL_IDS.length]);
+}
 function queueFire() {
   if (game.state !== 'playing' || game.connectionLost) return;
   const t = getLocalRenderTank(); if (!t || !t.alive) return;
@@ -4330,7 +4779,7 @@ function toggleSniper() {
   if (game.state !== 'playing' || game.connectionLost) return;
   const t = getLocalRenderTank(); if (!t || !t.alive) return;
   game.sniper = !game.sniper;
-  ui.modeHint.innerHTML = game.sniper ? 'Снайперский прицел · <b>22°</b> · <b>Shift / ПКМ</b> — выйти' : 'Третий вид · <b>Shift / ПКМ</b> — снайперский прицел';
+  ui.modeHint.innerHTML = game.sniper ? 'Снайперский прицел · <b>22°</b> · <b>Shift / ПКМ</b> — выйти · <b>Q/E</b> — снаряд' : 'Третий вид · <b>Shift / ПКМ</b> — прицел · <b>Q/E</b> — снаряд';
   ui.scopeRange.classList.toggle('hidden', !game.sniper);
   sound.uiTap();
 }
@@ -4351,8 +4800,12 @@ function bindUI() {
   ui.callsign.addEventListener('change', () => { game.myName = readCallsign(); safeStoreSet('bf_callsign_v1', game.myName); });
   ui.callsign.addEventListener('blur', () => { ui.callsign.value = readCallsign(); game.myName = ui.callsign.value; updateNameCounter(); });
   ui.callsign.addEventListener('keydown', e => { if (e.key === 'Enter' && !game.busy) { const code = ui.roomInput.value.trim(); if (code.length === 6) joinRoom(code); else createRoom(); } });
+  if (ui.nationTabs) ui.nationTabs.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('.nation-tab') : null;
+    if (btn && btn.dataset.nation && btn.dataset.nation !== selectedNation) selectNation(btn.dataset.nation);
+  });
   ui.classGrid.addEventListener('change', e => {
-    if (e.target && e.target.name === 'tankClass' && CLASSES[e.target.value]) { selectedClass = e.target.value; syncSelectedClassUI(); sound.uiTap(); }
+    if (e.target && e.target.name === 'tankClass' && CLASSES[e.target.value]) { selectedClass = e.target.value; selectedNation = CLASSES[selectedClass].nation; syncSelectedClassUI(); sound.uiTap(); }
   });
   ui.createBtn.addEventListener('click', () => createRoom());
   ui.joinBtn.addEventListener('click', () => joinRoom());
@@ -4402,6 +4855,18 @@ function bindUI() {
     } else if (e.target === canvas) { requestGamePointerLock(); }
   });
   document.addEventListener('contextmenu', e => { if (game.state === 'playing') e.preventDefault(); });
+  document.addEventListener('wheel', e => {
+    if (game.state !== 'playing' || game.connectionLost) return;
+    const locked = document.pointerLockElement === canvas;
+    if (!locked && !(game.lockFallback && e.target === canvas)) return;
+    if (Math.abs(e.deltaY) < 1) return;
+    cycleShell(e.deltaY > 0 ? 1 : -1);
+    e.preventDefault();
+  }, { passive: false });
+  if (ui.shellBar) ui.shellBar.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('.shell-chip') : null;
+    if (btn && btn.dataset.shell) selectShell(btn.dataset.shell);
+  });
   window.addEventListener('keydown', e => {
     const tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -4415,6 +4880,12 @@ function bindUI() {
     else if (e.code === 'ArrowUp') { keys.au = true; e.preventDefault(); }
     else if (e.code === 'ArrowDown') { keys.ad = true; e.preventDefault(); }
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { if (!e.repeat) toggleSniper(); e.preventDefault(); }
+    else if (e.code === 'Digit1' || e.code === 'Numpad1') { if (!e.repeat) selectShell('AP'); e.preventDefault(); }
+    else if (e.code === 'Digit2' || e.code === 'Numpad2') { if (!e.repeat) selectShell('APCR'); e.preventDefault(); }
+    else if (e.code === 'Digit3' || e.code === 'Numpad3') { if (!e.repeat) selectShell('HEAT'); e.preventDefault(); }
+    else if (e.code === 'Digit4' || e.code === 'Numpad4') { if (!e.repeat) selectShell('HE'); e.preventDefault(); }
+    else if (e.code === 'KeyQ') { if (!e.repeat) cycleShell(-1); e.preventDefault(); }
+    else if (e.code === 'KeyE') { if (!e.repeat) cycleShell(1); e.preventDefault(); }
     else if (e.code === 'KeyC') { if (!e.repeat && game.roomCode && !game.offline) copyRoomLink(); }
   });
   window.addEventListener('keyup', e => {
@@ -4441,10 +4912,9 @@ function init() {
   pendingJoinSig = (Number.isInteger(sigParam) && SIGNAL_SERVERS[sigParam]) ? sigParam : null;
   pendingJoinCode = invite;
   const savedName = sanitizeName(safeStoreGet('bf_callsign_v1', 'Стрелок'), 'Стрелок');
-  const savedClsRaw = safeStoreGet('bf_class_v1', 'ST'); const savedCls = CLASSES[savedClsRaw] ? savedClsRaw : 'ST';
-  game.myName = savedName; game.myClass = savedCls; selectedClass = savedCls; game.localTeam = 0;
+  const savedClsRaw = safeStoreGet('bf_class_v1', DEFAULT_CLASS); const savedCls = CLASSES[savedClsRaw] ? savedClsRaw : DEFAULT_CLASS;
+  game.myName = savedName; game.myClass = savedCls; selectedClass = savedCls; selectedNation = CLASSES[savedCls].nation; game.localTeam = 0;
   ui.callsign.value = savedName;
-  document.querySelectorAll('.class-card').forEach(c => { const inp = c.querySelector('input'); if (inp) inp.checked = c.dataset.cls === savedCls; });
   if (invite.length === 6) { ui.roomInput.value = invite; ui.inviteCode.textContent = invite; ui.inviteNote.classList.remove('hidden'); }
   else { ui.roomInput.value = ''; ui.inviteNote.classList.add('hidden'); }
   game.state = 'menu';
@@ -4459,12 +4929,17 @@ function init() {
     get state() { return game.state; }, get role() { return game.role; }, get offline() { return game.offline; }, get roomCode() { return game.roomCode; },
     get tank() { return getLocalTank(); }, get pred() { return game.pred; }, get tanks() { return game.tanks; }, get lastSnap() { return game.lastSnap; }, get views() { return tankViews; },
     get lockFallback() { return game.lockFallback; }, get ping() { return game.ping; }, get timeLeft() { return game.roundTimeLeft; }, get score() { return game.score.slice(); }, get aim() { return { yaw: game.camAimYaw, pitch: game.camAimPitch, sniper: game.sniper }; },
+    get shell() { return game.shell; }, get shells() { return SHELL_IDS.slice(); }, get shellTable() { return SHELLS; },
+    setShell(id) { return selectShell(id); }, cycleShell(dir) { return cycleShell(Number(dir) || 1); },
+    get vehicle() { return selectedClass; }, get nation() { return selectedNation; }, get vehicleTable() { return CLASSES; },
+    get vehicles() { return VEHICLE_IDS.map(id => ({ id, name: CLASSES[id].name, nation: CLASSES[id].nation, classId: CLASSES[id].classId })); },
+    selectNation(id) { return selectNation(id); }, selectVehicle(id) { return selectVehicle(id); },
     get bullets() { return game.bullets; }, get net() { return { peerOpen: !!(net.peer && net.peer.open), peerId: net.peer ? net.peer.id : null, peerDisconnected: !!(net.peer && net.peer.disconnected), connOpen: !!(net.conn && net.conn.open), signalIndex: game.signalIndex, clients: [...net.conns.values()].filter(r => r.playerId).length, lobby: game.lobby.map(p => ({ name: p.name, team: p.team, cls: p.cls, host: !!p.host })) }; },
     get conns() { return [...net.conns.values()].map(r => ({ playerId: r.playerId, open: !!r.conn.open, opened: r.opened, peer: r.conn.peer, dc: r.conn.dataChannel ? r.conn.dataChannel.readyState : null, serialization: r.conn.serialization, buffered: r.conn.bufferSize })); },
     aim(yaw, pitch) { game.camAimYaw = normAngle(Number(yaw) || 0); game.camAimPitch = clamp(Number(pitch) || 0, -0.26, 0.32); },
     fire() { queueFire(); }, sniper() { toggleSniper(); },
     step(ticks) { ticks = Math.max(1, Math.min(4000, Math.floor(Number(ticks) || 1))); if (game.role === 'host' && game.state === 'playing') { for (let i = 0; i < ticks && game.state === 'playing'; i++) hostTick(1 / 60); return Math.round(game.roundTimeLeft * 100) / 100; } return null; },
-    sendInput(f, r, ay, ap, fire) { if (game.role === 'client' && net.conn && net.conn.open) { net.conn.send({ t: 'in', f: Number(f) || 0, r: Number(r) || 0, ay: Number(ay) || 0, ap: Number(ap) || 0, fire: !!fire }); return true; } return false; },
+    sendInput(f, r, ay, ap, fire, sh) { if (game.role === 'client' && net.conn && net.conn.open) { net.conn.send({ t: 'in', f: Number(f) || 0, r: Number(r) || 0, ay: Number(ay) || 0, ap: Number(ap) || 0, fire: !!fire, sh: SHELLS[sh] ? sh : getShell(game.shell).id }); return true; } return false; },
     skipTime(sec) { if (game.role === 'host' && game.state === 'playing') game.roundTimeLeft = Math.min(game.roundTimeLeft, Math.max(0.01, Number(sec) || 0.01)); },
     openMenu() { leaveToMenu(); }
   };
